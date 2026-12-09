@@ -73,11 +73,12 @@ struct PreviewHost<Content: View>: View {
     var body: some View {
         content
             .environment(environment)
+            .environment(environment.subscriptionStore)
             .environment(router)
             .environment(LocalizationManager.shared)
             .environment(\.appEnvironment, environment)
             .modelContainer(container)
-            .tint(Color.appAccent)
+            .tint(Color.appAccentText)
             .task { await environment.catalog.load() }
     }
 }

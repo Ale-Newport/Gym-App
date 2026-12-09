@@ -10,6 +10,7 @@ struct OnboardingFlowView: View {
     @Environment(AppEnvironment.self) private var environment
     @Environment(\.modelContext) private var modelContext
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
 
     @State private var model = OnboardingViewModel()
     /// +1 when moving forward, −1 when moving back. Set by the control that causes the move, which
@@ -25,6 +26,9 @@ struct OnboardingFlowView: View {
         }
         .task {
             model.load(context: modelContext)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { model.saveDraft(context: modelContext) }
         }
     }
 
@@ -157,6 +161,7 @@ struct OnboardingFlowView: View {
     private var stepBody: some View {
         switch model.step {
         case .welcome: WelcomeStepView()
+        case .privacy: PrivacyStepView()
         case .about: AboutStepView(model: model)
         case .goal: GoalStepView(model: model)
         case .week: WeekStepView(model: model)

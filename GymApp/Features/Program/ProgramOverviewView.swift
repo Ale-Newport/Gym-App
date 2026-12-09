@@ -12,6 +12,8 @@ struct ProgramOverviewView: View {
 
     @Environment(\.modelContext) private var modelContext
     @Environment(AppEnvironment.self) private var environment
+    @Environment(SubscriptionStore.self) private var subscriptions
+    @Environment(AppRouter.self) private var router
 
     @State private var model = ProgramViewModel()
     @State private var isPresentingSplitPicker = false
@@ -347,6 +349,8 @@ struct ProgramOverviewView: View {
                 .disabled(model.context == nil)
 
                 Button {
+                    // A second program is part of Forge Pro; editing this one stays free.
+                    guard subscriptions.isPro else { return router.presentPaywall(.programLibrary) }
                     isPresentingNameEntry = NameEntryPurpose(
                         kind: .cloneProgram,
                         initialValue: L("program.clone.defaultTitle", model.program?.title ?? ""),
@@ -358,6 +362,7 @@ struct ProgramOverviewView: View {
                 .disabled(model.program == nil)
 
                 Button {
+                    guard subscriptions.isPro else { return router.presentPaywall(.programLibrary) }
                     isPresentingNameEntry = NameEntryPurpose(
                         kind: .newProgram,
                         initialValue: L("program.defaultManualTitle"),
@@ -391,9 +396,9 @@ struct ProgramOverviewView: View {
         case .settings:
             ProgramSettingsView(model: model)
         case .versions:
-            ProgramVersionHistoryView(model: model)
+            ProGate(source: .programLibrary) { ProgramVersionHistoryView(model: model) }
         case .templates:
-            TemplateLibraryView(model: model)
+            ProGate(source: .programLibrary) { TemplateLibraryView(model: model) }
         case .session(let id):
             SessionEditorView(templateID: id, model: model)
         case .exercise(let id):

@@ -11,6 +11,8 @@ import SwiftUI
 struct NutritionTargetsView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.displayFormatter) private var formatter
+    @Environment(SubscriptionStore.self) private var subscriptions
+    @Environment(AppRouter.self) private var router
 
     @State private var model = NutritionTargetsViewModel()
     @State private var isEditingManually = false
@@ -44,7 +46,11 @@ struct NutritionTargetsView: View {
                         FailureBanner(explanation: failure) { model.clearFailure() }
                     }
                     if let proposal = model.visibleProposal {
-                        proposalCard(proposal)
+                        if subscriptions.isPro {
+                            proposalCard(proposal)
+                        } else {
+                            proposalTeaser
+                        }
                     }
                     if model.hasStoredTarget {
                         targetCard
@@ -306,6 +312,29 @@ struct NutritionTargetsView: View {
     }
 
     // MARK: - Proposal
+
+    /// What a free user sees when the weight trend has produced a proposal: that one exists, and
+    /// where to get it. Their targets are untouched either way.
+    private var proposalTeaser: some View {
+        Card(background: .appSurfaceElevated) {
+            VStack(alignment: .leading, spacing: Metrics.spacing12) {
+                HStack(alignment: .firstTextBaseline) {
+                    Label(L("pro.nutritionTeaser.title"), systemImage: "chart.line.uptrend.xyaxis")
+                        .font(.appCardTitle)
+                        .foregroundStyle(Color.appTextPrimary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: Metrics.spacing8)
+                    ProBadge()
+                }
+                Text(L("pro.nutritionTeaser.message"))
+                    .font(.subheadline)
+                    .foregroundStyle(Color.appTextSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button(L("pro.locked.action")) { router.presentPaywall(.nutritionCoach) }
+                    .buttonStyle(PrimaryButtonStyle(tint: .appNutrition, isProminent: false))
+            }
+        }
+    }
 
     /// The adjustment engine's proposal, never applied on its own.
     private func proposalCard(_ proposal: CalorieAdjustmentDecision) -> some View {

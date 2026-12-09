@@ -104,8 +104,8 @@ final class NavigationUITests: ForgeUITestCase {
         openSettings()
 
         let languageRow = row(labelBeginningWith: EN.Settings.language)
-        awaitExistence(languageRow, "The Language row in Settings")
         scrollIntoView(languageRow)
+        awaitExistence(languageRow, "The Language row in Settings")
         let rowBefore = languageRow.label
         XCTAssertTrue(
             rowBefore.contains(EN.Settings.languageEnglish),

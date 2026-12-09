@@ -41,8 +41,8 @@ struct RecoveryCard: View {
                 }
 
                 Text(L("home.recovery.disclaimer"))
-                    .font(.caption2)
-                    .foregroundStyle(Color.appTextTertiary)
+                    .font(.caption)
+                    .foregroundStyle(Color.appTextSecondary)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Divider().overlay(Color.appSeparator)

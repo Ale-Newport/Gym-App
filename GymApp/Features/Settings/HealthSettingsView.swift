@@ -74,7 +74,7 @@ struct HealthSettingsView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            .tint(Color.appAccent)
+            .tint(Color.appAccentText)
             .disabled(health.isRequesting)
             .frame(minHeight: Metrics.minimumTapTarget)
 
@@ -172,7 +172,7 @@ struct HealthSettingsView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .tint(Color.appAccent)
+        .tint(Color.appAccentText)
         .frame(minHeight: Metrics.minimumTapTarget)
     }
 

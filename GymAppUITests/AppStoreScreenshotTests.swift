@@ -50,7 +50,9 @@ final class AppStoreScreenshotTests: ForgeUITestCase {
     /// Deliberately not `ForgeUITestCase.launch(_:)`: that one pins English so the behavioural
     /// suites can match English labels, which is the opposite of what this needs.
     @discardableResult
-    private func launchForCapture(_ scenario: ForgeScenario, tab: String? = nil) -> XCUIApplication {
+    private func launchForCapture(
+        _ scenario: ForgeScenario, tab: String? = nil, extraArguments: [String] = []
+    ) -> XCUIApplication {
         app = XCUIApplication()
         var arguments = [
             "-uiTestResetStore",
@@ -63,7 +65,7 @@ final class AppStoreScreenshotTests: ForgeUITestCase {
         if let tab {
             arguments += ["-uiTestInitialTab", tab]
         }
-        app.launchArguments = arguments
+        app.launchArguments = arguments + extraArguments
         app.launch()
         return app
     }
@@ -99,6 +101,19 @@ final class AppStoreScreenshotTests: ForgeUITestCase {
 
     // One method per shipped language. `Tools/screenshots.sh` selects them by name; running the
     // class from Xcode captures all ten.
+    /// The website's extra shot: the generated programme, which the App Store set shows only on a
+    /// training day. Run by `Tools/website-shots.sh`.
+    func testCaptureWebsiteProgramEnglish() { captureProgram(in: "en") }
+    func testCaptureWebsiteProgramSpanish() { captureProgram(in: "es") }
+
+    private func captureProgram(in language: String) {
+        self.language = language
+        launchForCapture(.seasonedUser, extraArguments: ["-uiTestOpenProgram"])
+        settle(app.navigationBars.firstMatch, "The programme overview")
+        capture(9, "program")
+        app.terminate()
+    }
+
     func testCaptureEnglish() { captureAll(in: "en") }
     func testCaptureSpanish() { captureAll(in: "es") }
     func testCaptureItalian() { captureAll(in: "it") }

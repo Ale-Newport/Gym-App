@@ -326,12 +326,17 @@ final class ActiveWorkoutViewModel {
             phase = .ready
 
             restTimer.onFinished = { [weak self] in self?.handleRestFinished() }
+            // A rest period running when the app was closed (or the screen minimised) carries on.
+            if !restTimer.isRunning, let saved = SavedRest.load(workoutID: workoutID) {
+                restTimer.resume(endsAt: saved.endsAt, totalSeconds: saved.totalSeconds)
+            }
             foregroundSince = Date()
             environment.activeWorkoutID = workoutID
             applyIdleTimerPolicy()
             startLiveActivity()
         } catch {
             AppLog.persistence.error("Active workout failed to load: \(String(describing: error), privacy: .public)")
+            Diagnostics.capture(error, area: .persistence)
             phase = .failed(L("active.error.load"))
         }
     }
@@ -648,7 +653,15 @@ final class ActiveWorkoutViewModel {
         restFinishedTask?.cancel()
         restContext = (exerciseName, setNumber)
         restTimer.start(seconds: seconds)
+        saveRest()
         updateLiveActivity()
+    }
+
+    /// Stores the running rest period so it survives the workout screen closing or the app being
+    /// terminated. Only the end date is kept: the remaining time is always derived from it.
+    private func saveRest() {
+        guard let id = session?.id, let endsAt = restTimer.endsAt else { return SavedRest.clear() }
+        SavedRest.save(SavedRest(workoutID: id, endsAt: endsAt, totalSeconds: restTimer.totalSeconds))
     }
 
     /// Starts rest for the current exercise using its own prescribed rest — the manual "start rest"
@@ -662,12 +675,14 @@ final class ActiveWorkoutViewModel {
     func adjustRest(by delta: Int) {
         guard restTimer.isRunning else { return }
         restTimer.adjust(by: delta)
+        saveRest()
         Haptics.tap()
         updateLiveActivity()
     }
 
     func skipRest() {
         restTimer.skip()
+        SavedRest.clear()
         restJustFinished = false
         cancelRestNotification()
         Haptics.tap()
@@ -675,6 +690,7 @@ final class ActiveWorkoutViewModel {
     }
 
     private func handleRestFinished() {
+        SavedRest.clear()
         if settings?.restTimerHapticsEnabled ?? true { Haptics.restFinished() }
         if settings?.restTimerSoundEnabled ?? true { RestAlertSound.play() }
         restJustFinished = true
@@ -1092,6 +1108,9 @@ final class ActiveWorkoutViewModel {
                     try repository.finish(session, effort: effort, activeSeconds: session.activeSeconds)
                 })
         else { return [] }
+        SavedRest.clear()
+        let duration = (session.endedAt ?? Date()).timeIntervalSince(session.startedAt)
+        Analytics.track(.workoutCompleted(duration: .init(seconds: duration)))
 
         // Records first: they are the part of the session the user cares most about keeping.
         for record in summary?.records ?? [] {
@@ -1232,6 +1251,8 @@ final class ActiveWorkoutViewModel {
         guard let session, let context, let environment else { return }
         let repository = WorkoutRepository(context: context)
         guard perform("active.error.discard", { try repository.discard(session) }) else { return }
+        Analytics.track(.workoutDiscarded)
+        SavedRest.clear()
         self.session = nil
         environment.liveActivityService.end()
         environment.activeWorkoutID = nil
@@ -1282,6 +1303,7 @@ final class ActiveWorkoutViewModel {
             return true
         } catch {
             AppLog.persistence.error("Active workout write failed: \(String(describing: error), privacy: .public)")
+            Diagnostics.capture(error, area: .persistence)
             Haptics.error()
             failure = ActiveWorkoutFailure(message: L(messageKey)) { [weak self] in
                 _ = self?.perform(messageKey, action)

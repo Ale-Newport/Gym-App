@@ -59,6 +59,19 @@ struct ExerciseLibraryView: View {
             viewModel.load(catalog: environment.catalog, preferences: preferences)
         }
         .onChange(of: viewModel.inputSignature) { viewModel.refresh() }
+        // One analytics event per settled search (not per keystroke), and one per filter kind
+        // switched on. Neither the query nor the chosen values are sent.
+        .task(id: viewModel.searchText) {
+            guard !viewModel.searchText.trimmingCharacters(in: .whitespaces).isEmpty,
+                (try? await Task.sleep(for: .seconds(1.5))) != nil
+            else { return }
+            Analytics.track(.searchPerformed(area: .exercises, hasResults: !viewModel.hasNoResults))
+        }
+        .onChange(of: viewModel.filters) { old, new in
+            for kind in new.activeKinds.subtracting(old.activeKinds) {
+                Analytics.track(.filterApplied(area: .exercises, filter: kind))
+            }
+        }
     }
 
     // MARK: - States

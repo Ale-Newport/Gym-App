@@ -23,6 +23,8 @@ final class AppEnvironment {
     let notificationService: NotificationService
     let liveActivityService: WorkoutLiveActivityService
     let snapshotWriter: SharedSnapshotWriter
+    /// Forge Pro access, from StoreKit.
+    let subscriptionStore: SubscriptionStore
 
     /// Tracks the workout the user is currently in, across app launches.
     var activeWorkoutID: UUID?
@@ -43,11 +45,17 @@ final class AppEnvironment {
         self.notificationService = NotificationService()
         self.liveActivityService = WorkoutLiveActivityService()
         self.snapshotWriter = SharedSnapshotWriter()
+        #if DEBUG
+            self.subscriptionStore = UITestLaunchSupport.runsAsSubscriber ? .fixedPro() : SubscriptionStore()
+        #else
+            self.subscriptionStore = SubscriptionStore()
+        #endif
     }
 
     /// Loads everything the first screen needs. Called once, from the root view's `task`.
     func bootstrap() async {
         Haptics.prepare()
+        subscriptionStore.start()
         await catalog.load()
         let language = LocalizationManager.shared.current
         await instructionStore.preload(language)
@@ -72,6 +80,8 @@ final class AppEnvironment {
             notifications.cancelAll()
         }
         GuidedTourStore.clearPending()
+        OnboardingResume.clear()
+        SavedRest.clear()
         activeWorkoutID = nil
         // A reset deletes the bundled food database along with everything else, and a "Replace"
         // restore brings back only the bundled foods the backup referenced. Rebuild it now rather

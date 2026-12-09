@@ -116,6 +116,7 @@ struct WorkoutRepository: Repository {
 
         session.plannedSetCount = plannedSets
         try persist()
+        Analytics.track(.workoutStarted)
         return session
     }
 
@@ -128,6 +129,7 @@ struct WorkoutRepository: Repository {
         session.titleSnapshot = try InputValidation.name(title, field: "sessionTitle")
         context.insert(session)
         try persist()
+        Analytics.track(.workoutStarted)
         return session
     }
 

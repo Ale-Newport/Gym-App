@@ -137,8 +137,10 @@ struct MuscleGroupBadge: View {
         }
         .padding(.horizontal, Metrics.spacing8)
         .padding(.vertical, 3)
-        .foregroundStyle(Color.forGroup(group))
-        .background(Color.forGroup(group).opacity(0.14), in: Capsule())
+        // The label is body text, so it takes the text colour (4.5:1); the group colour stays in
+        // the wash behind it, where it identifies the group without carrying the words.
+        .foregroundStyle(Color.appTextPrimary)
+        .background(Color.forGroup(group).opacity(0.18), in: Capsule())
     }
 }
 

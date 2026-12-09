@@ -83,6 +83,8 @@ actor AnimatedImageStore {
         ]
         guard let source = CGImageSourceCreateWithURL(url as CFURL, options as CFDictionary) else {
             AppLog.media.error("Could not open animation at \(url.lastPathComponent, privacy: .public)")
+            let failure = MediaError.unreadableAnimation(url.deletingPathExtension().lastPathComponent)
+            Task { @MainActor in Diagnostics.capture(failure, area: .media) }
             return nil
         }
 
@@ -183,4 +185,16 @@ actor ThumbnailStore {
     }
 
     func purge() { cache.removeAllObjects() }
+}
+
+/// A bundled animation that could not be decoded. Carries the file's base name (an exercise id from
+/// the bundled catalogue), never a path.
+enum MediaError: Error, CustomStringConvertible {
+    case unreadableAnimation(String)
+
+    var description: String {
+        switch self {
+        case .unreadableAnimation(let name): "Unreadable animation \(name)"
+        }
+    }
 }

@@ -60,6 +60,17 @@ final class RestTimerModel {
         startTicking()
     }
 
+    /// Picks up a period that was running before the screen or the app closed. A period that has
+    /// already ended in the meantime is not resumed: its alert was the notification.
+    func resume(endsAt: Date, totalSeconds: Int, now: Date = Date()) {
+        guard endsAt > now else { return }
+        self.totalSeconds = max(1, totalSeconds)
+        self.endsAt = endsAt
+        lastTick = now
+        hasFired = false
+        startTicking()
+    }
+
     /// Adds or removes time. The end date moves, so the change survives backgrounding like the
     /// original period does.
     func adjust(by delta: Int, now: Date = Date()) {
@@ -194,5 +205,34 @@ enum RestAlertSound {
 
     static func play() {
         AudioServicesPlaySystemSound(systemSoundID)
+    }
+}
+
+// MARK: - Saved rest
+
+/// The one running rest period, kept in `UserDefaults` so it outlives the process. It is small,
+/// short-lived and tied to a single workout, which is why it is not a model in the store.
+struct SavedRest: Codable, Equatable {
+    let workoutID: UUID
+    let endsAt: Date
+    let totalSeconds: Int
+
+    private static let key = "activeWorkout.savedRest"
+
+    static func save(_ rest: SavedRest, _ defaults: UserDefaults = .standard) {
+        defaults.set(try? JSONEncoder().encode(rest), forKey: key)
+    }
+
+    /// The saved period for `workoutID`, if it has not ended yet.
+    static func load(workoutID: UUID, now: Date = Date(), _ defaults: UserDefaults = .standard) -> SavedRest? {
+        guard let data = defaults.data(forKey: key),
+            let rest = try? JSONDecoder().decode(SavedRest.self, from: data),
+            rest.workoutID == workoutID, rest.endsAt > now
+        else { return nil }
+        return rest
+    }
+
+    static func clear(_ defaults: UserDefaults = .standard) {
+        defaults.removeObject(forKey: key)
     }
 }

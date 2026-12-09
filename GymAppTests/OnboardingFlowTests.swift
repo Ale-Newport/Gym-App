@@ -17,7 +17,7 @@ struct OnboardingFlowTests {
         context.insert(UserProfile())
         context.insert(EquipmentProfile())
         try context.save()
-        let model = OnboardingViewModel()
+        let model = OnboardingViewModel(resumeDefaults: UserDefaults(suiteName: UUID().uuidString)!, asksPrivacy: false)
         model.load(context: context)
         return (model, context)
     }

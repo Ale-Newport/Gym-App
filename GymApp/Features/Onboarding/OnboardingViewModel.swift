@@ -73,6 +73,16 @@ enum OnboardingNotificationOutcome: Hashable, Sendable {
 @Observable
 final class OnboardingViewModel {
 
+    /// Where the resume point is kept. Tests pass their own suite so runs cannot leak into each other.
+    @ObservationIgnored private let resumeDefaults: UserDefaults
+    /// Whether the build can send analytics or crash reports, which decides the privacy step.
+    @ObservationIgnored private let asksPrivacy: Bool
+
+    init(resumeDefaults: UserDefaults = .standard, asksPrivacy: Bool? = nil) {
+        self.resumeDefaults = resumeDefaults
+        self.asksPrivacy = asksPrivacy ?? Telemetry.shared.isAvailable
+    }
+
     // MARK: Navigation
 
     private(set) var plan: OnboardingStepPlan = .firstRun
@@ -185,9 +195,13 @@ final class OnboardingViewModel {
             // A profile that already carries answers belongs to somebody re-running the flow. The
             // goal list is the tell: nothing else in `UserProfile` starts out empty *and* is
             // impossible to leave the flow without.
-            isReturningUser = !profile.goals.isEmpty
-            plan = .plan(isReturningUser: isReturningUser)
-            step = plan.first
+            // A flow interrupted by the app being closed picks up where it was, as the same kind of
+            // run: the goal answer alone would wrongly turn a half-finished first run "returning".
+            let resume = OnboardingResume.load(resumeDefaults)
+            isReturningUser = resume?.isReturningUser ?? !profile.goals.isEmpty
+            plan = .plan(isReturningUser: isReturningUser, asksPrivacy: asksPrivacy)
+            step = resume.flatMap { plan.steps.contains($0.step) ? $0.step : nil } ?? plan.first
+            OnboardingResume.save(step: step, isReturningUser: isReturningUser, resumeDefaults)
 
             name = profile.name ?? ""
             birthDate = profile.birthDate ?? Self.defaultBirthDate
@@ -262,7 +276,21 @@ final class OnboardingViewModel {
         guard canAdvance else { return }
         guard persist(step, context: context) else { return }
         guard let next = plan.next(after: step) else { return }
+        if !isReturningUser {
+            if let number = plan.questionNumber(of: step) {
+                Analytics.track(.onboardingStepCompleted(step: step.rawValue, number: number))
+            }
+            // Sent once consent can have been given, so the funnel starts where it can be measured.
+            if step == .welcome || step == .privacy, next == .about { Analytics.track(.onboardingStarted) }
+        }
         move(to: next)
+    }
+
+    /// Saves the current step's answers when the app leaves the foreground, if they are valid, so a
+    /// flow closed mid-way reopens with them. Invalid answers stay in memory only.
+    func saveDraft(context: ModelContext) {
+        guard step.collectsInput, canAdvance else { return }
+        persist(step, context: context)
     }
 
     func goBack() {
@@ -278,6 +306,9 @@ final class OnboardingViewModel {
         }
         errorMessage = nil
         step = destination
+        // The result screen rebuilds its program on appear, so a relaunch resumes just before it.
+        let resumeStep = destination == .ready ? (plan.previous(before: .ready) ?? destination) : destination
+        OnboardingResume.save(step: resumeStep, isReturningUser: isReturningUser, resumeDefaults)
     }
 
     // MARK: - Validation
@@ -324,7 +355,7 @@ final class OnboardingViewModel {
             }
         case .gear:
             if selectedEquipment.isEmpty { issues["selectedEquipment"] = L("onboarding.hint.equipmentEmpty") }
-        case .welcome, .reminders, .ready:
+        case .welcome, .privacy, .reminders, .ready:
             break
         }
         return issues
@@ -542,7 +573,8 @@ final class OnboardingViewModel {
         let repository = ProfileRepository(context: context)
         do {
             switch step {
-            case .welcome, .ready:
+            case .welcome, .privacy, .ready:
+                // Consent is stored the moment a switch changes; the other two ask nothing.
                 break
             case .about:
                 try repository.updateIdentity(
@@ -709,6 +741,7 @@ final class OnboardingViewModel {
 
             let energy = try persistNutritionTargets(context: context, profileRepository: profileRepository)
 
+            Analytics.track(.programCreated(source: .generated))
             generation = .ready(
                 OnboardingProgramResult(
                     programTitle: title,
@@ -740,6 +773,7 @@ final class OnboardingViewModel {
                 daysPerWeek: daysPerWeek,
                 profile: snapshot
             )
+            Analytics.track(.programCreated(source: .manual))
             // Nutrition does not depend on the catalogue, so it is still worth computing here.
             let energy = try? persistNutritionTargets(context: context, profileRepository: profileRepository)
 
@@ -797,6 +831,8 @@ final class OnboardingViewModel {
             // re-run setup from Settings already knows where everything is.
             if !isReturningUser { GuidedTourStore.markPending() }
             try ProfileRepository(context: context).completeOnboarding()
+            OnboardingResume.clear(resumeDefaults)
+            if !isReturningUser { Analytics.track(.onboardingCompleted) }
             Haptics.success()
             return true
         } catch {
@@ -813,5 +849,34 @@ final class OnboardingViewModel {
             return repositoryError.explanation.text
         }
         return L("common.error")
+    }
+}
+
+// MARK: - Resume
+
+/// Which step an unfinished setup was on, so closing the app mid-way does not restart it.
+/// Cleared when setup finishes and whenever the store is wiped.
+enum OnboardingResume {
+    struct Record: Equatable {
+        let step: OnboardingStep
+        let isReturningUser: Bool
+    }
+
+    private static let stepKey = "onboarding.resumeStep"
+    private static let returningKey = "onboarding.resumeIsReturning"
+
+    static func load(_ defaults: UserDefaults = .standard) -> Record? {
+        guard let raw = defaults.string(forKey: stepKey), let step = OnboardingStep(rawValue: raw) else { return nil }
+        return Record(step: step, isReturningUser: defaults.bool(forKey: returningKey))
+    }
+
+    static func save(step: OnboardingStep, isReturningUser: Bool, _ defaults: UserDefaults = .standard) {
+        defaults.set(step.rawValue, forKey: stepKey)
+        defaults.set(isReturningUser, forKey: returningKey)
+    }
+
+    static func clear(_ defaults: UserDefaults = .standard) {
+        defaults.removeObject(forKey: stepKey)
+        defaults.removeObject(forKey: returningKey)
     }
 }

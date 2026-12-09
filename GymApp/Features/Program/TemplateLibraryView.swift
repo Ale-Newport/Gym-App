@@ -157,7 +157,7 @@ struct TemplateLibraryView: View {
                         } label: {
                             Label(L("common.rename"), systemImage: "pencil")
                         }
-                        .tint(Color.appAccent)
+                        .tint(Color.appAccentText)
                     }
                     .contextMenu {
                         Button {

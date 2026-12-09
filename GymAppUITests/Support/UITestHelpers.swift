@@ -332,9 +332,12 @@ class ForgeUITestCase: XCTestCase {
     /// Only upward swipes are performed. An element above the current scroll position is already
     /// hittable on a freshly opened screen, and a downward drag near the top of a sheet dismisses it
     /// rather than scrolling it.
+    ///
+    /// A row of a lazy `List` is not in the tree at all until it has been scrolled near, so a row
+    /// that does not exist yet is swiped towards as well.
     func scrollIntoView(_ element: XCUIElement, maxSwipes: Int = 10) {
         var swipes = 0
-        while swipes < maxSwipes, element.exists, !element.isHittable {
+        while swipes < maxSwipes, !(element.exists && element.isHittable) {
             app.swipeUp()
             swipes += 1
         }

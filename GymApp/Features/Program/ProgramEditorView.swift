@@ -172,7 +172,7 @@ struct ProgramEditorView: View {
             } label: {
                 Label(L("common.rename"), systemImage: "pencil")
             }
-            .tint(Color.appAccent)
+            .tint(Color.appAccentText)
         }
         .contextMenu {
             Button {
@@ -302,7 +302,7 @@ struct ProgramEditorView: View {
                     } label: {
                         Label(L("program.editor.activate"), systemImage: "checkmark.circle")
                     }
-                    .tint(Color.appAccent)
+                    .tint(Color.appAccentText)
                 }
                 .contextMenu {
                     Button {

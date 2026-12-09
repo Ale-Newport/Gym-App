@@ -36,7 +36,7 @@ struct RemindersStepView: View {
                                 .foregroundStyle(Color.appTextPrimary)
                         }
                         .frame(minHeight: Metrics.minimumTapTarget)
-                        .tint(Color.appAccent)
+                        .tint(Color.appAccentText)
 
                         OnboardingInlineHint(message: trainingDaysExplanation, systemImage: "repeat")
                     }

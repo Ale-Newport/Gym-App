@@ -32,7 +32,9 @@ cd "$REPO_ROOT"
 OUTPUT_DIR="$REPO_ROOT/Screenshots"
 DERIVED="${TMPDIR:-/tmp}/forge-screenshots-dd"
 
-# Device class -> simulator name. The names must exist in `xcrun simctl list devices`.
+# Device class -> simulator *device type*. Each run creates a throwaway simulator of that type on
+# the newest installed runtime and deletes it afterwards (by UDID), so no developer's own
+# simulator is ever booted, re-localised or wiped by `-uiTestResetStore`.
 #   iPhone 6.9"  1320 x 2868  — required
 #   iPad   13"   2064 x 2752  — required while TARGETED_DEVICE_FAMILY includes iPad
 DEVICES=(
@@ -99,22 +101,27 @@ set_simulator_locale() {
   xcrun simctl bootstatus "$device" -b >/dev/null
 }
 
-# The simulator's own language, region and status bar are put back however the run ends, so the
-# screenshot run never leaves a developer's simulator in Korean at 9:41.
-RESTORE_DEVICE=""
-RESTORE_LOCALE=""
-RESTORE_LANGUAGES=()
-restore_simulator() {
-  [[ -n "$RESTORE_DEVICE" ]] || return 0
-  xcrun simctl status_bar "$RESTORE_DEVICE" clear 2>/dev/null || true
-  if [[ -n "$RESTORE_LOCALE" && ${#RESTORE_LANGUAGES[@]} -gt 0 ]]; then
-    xcrun simctl spawn "$RESTORE_DEVICE" defaults write -g AppleLanguages -array "${RESTORE_LANGUAGES[@]}" 2>/dev/null || true
-    xcrun simctl spawn "$RESTORE_DEVICE" defaults write -g AppleLocale -string "$RESTORE_LOCALE" 2>/dev/null || true
-    xcrun simctl shutdown "$RESTORE_DEVICE" 2>/dev/null || true
-  fi
-  RESTORE_DEVICE=""
+# The temporary simulator is deleted however the run ends.
+TEMP_SIM=""
+delete_temp_sim() {
+  [[ -n "$TEMP_SIM" ]] || return 0
+  xcrun simctl shutdown "$TEMP_SIM" >/dev/null 2>&1 || true
+  xcrun simctl delete "$TEMP_SIM" >/dev/null 2>&1 || true
+  echo "    deleted temporary simulator $TEMP_SIM"
+  TEMP_SIM=""
 }
-trap restore_simulator EXIT
+trap delete_temp_sim EXIT INT TERM
+
+newest_runtime_for() {
+  xcrun simctl list runtimes available -j | python3 -c '
+import json, sys
+name = sys.argv[1]
+rts = [r for r in json.load(sys.stdin)["runtimes"]
+       if r["platform"] == "iOS" and r["isAvailable"]
+       and any(d["name"] == name for d in r.get("supportedDeviceTypes", []))]
+rts.sort(key=lambda r: [int(p) for p in r["version"].split(".")])
+print(rts[-1]["identifier"] if rts else "")' "$1"
+}
 
 if [[ "${1:-}" == "--all-languages" ]]; then
   LANGUAGES=("${ALL_LANGUAGES[@]}")
@@ -139,21 +146,15 @@ for entry in "${DEVICES[@]}"; do
   device="${entry#*:}"
 
   # Fail early and loudly rather than after a five-minute build.
-  if ! xcrun simctl list devices available | grep -qF "$device ("; then
-    echo "!! Simulator '$device' is not available. Install it in Xcode > Settings > Components."
-    echo "   Available iPhone/iPad simulators:"
-    xcrun simctl list devices available | grep -E "iPhone|iPad" | sed 's/^/     /'
+  runtime="$(newest_runtime_for "$device")"
+  if [[ -z "$runtime" ]]; then
+    echo "!! No installed iOS runtime supports the device type '$device'. Install one in Xcode > Settings > Components."
     exit 1
   fi
-
-  xcrun simctl boot "$device" 2>/dev/null || true
-  xcrun simctl bootstatus "$device" -b >/dev/null
-  RESTORE_DEVICE="$device"
-  RESTORE_LOCALE="$(xcrun simctl spawn "$device" defaults read -g AppleLocale 2>/dev/null || true)"
-  RESTORE_LANGUAGES=()
-  while IFS= read -r code; do
-    [[ -n "$code" ]] && RESTORE_LANGUAGES+=("$code")
-  done < <(xcrun simctl spawn "$device" defaults read -g AppleLanguages 2>/dev/null | tr -d '()", ' | grep -v '^$')
+  TEMP_SIM="$(xcrun simctl create "Forge-shots-$$-$slug" "$device" "$runtime")"
+  echo "    created temporary $device ($TEMP_SIM)"
+  xcrun simctl boot "$TEMP_SIM"
+  xcrun simctl bootstatus "$TEMP_SIM" -b >/dev/null
 
   for language in "${LANGUAGES[@]}"; do
     method="$(test_method_for "$language")"
@@ -163,8 +164,8 @@ for entry in "${DEVICES[@]}"; do
     fi
     echo "==> $device · $language ($method)"
 
-    set_simulator_locale "$device" "$(locale_for "$language")" "$language"
-    override_status_bar "$device"
+    set_simulator_locale "$TEMP_SIM" "$(locale_for "$language")" "$language"
+    override_status_bar "$TEMP_SIM"
 
     result="$DERIVED/$slug-$language.xcresult"
     rm -rf "$result"
@@ -180,7 +181,7 @@ for entry in "${DEVICES[@]}"; do
     until xcodebuild test \
       -project GymApp.xcodeproj \
       -scheme GymApp \
-      -destination "platform=iOS Simulator,name=$device" \
+      -destination "id=$TEMP_SIM" \
       -derivedDataPath "$DERIVED" \
       -resultBundlePath "$result" \
       -only-testing:"GymAppUITests/AppStoreScreenshotTests/$method" \
@@ -243,7 +244,7 @@ if count == 0:
     sys.exit("the run produced no screenshots")
 PYTHON
   done
-  restore_simulator
+  delete_temp_sim
 done
 
 echo

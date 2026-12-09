@@ -10,6 +10,15 @@ enum ProgressRoute: Hashable {
     case adherence
     case nutrition
     case achievements
+
+    /// The in-depth analyses that are part of Forge Pro. Body weight, records and achievements —
+    /// the user's own history — are free.
+    var isPro: Bool {
+        switch self {
+        case .strength, .volume, .adherence, .nutrition: true
+        case .bodyWeight, .records, .achievements: false
+        }
+    }
 }
 
 /// The Progress landing screen.
@@ -65,11 +74,11 @@ struct ProgressHubView: View {
     private func destination(for route: ProgressRoute) -> some View {
         switch route {
         case .bodyWeight: BodyWeightView(range: range)
-        case .strength: StrengthProgressView(range: range)
-        case .volume: VolumeProgressView(range: range)
+        case .strength: ProGate(source: .progress) { StrengthProgressView(range: range) }
+        case .volume: ProGate(source: .progress) { VolumeProgressView(range: range) }
         case .records: PersonalRecordsView(range: range)
-        case .adherence: AdherenceView(range: range)
-        case .nutrition: NutritionProgressView(range: range)
+        case .adherence: ProGate(source: .progress) { AdherenceView(range: range) }
+        case .nutrition: ProGate(source: .progress) { NutritionProgressView(range: range) }
         case .achievements: AchievementsView()
         }
     }
@@ -397,6 +406,7 @@ private struct ProgressNavigationRow: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: Metrics.spacing8)
+                if route.isPro { ProBadge() }
                 Image(systemName: "chevron.right")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Color.appTextTertiary)

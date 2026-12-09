@@ -33,7 +33,13 @@ struct MainTabView: View {
                 NavigationStack(path: $router.progressPath) { ProgressHubView() }
             }
         }
-        .tint(Color.appAccent)
+        .tint(Color.appAccentText)
+        // On iPad (and in a wide window) the tabs become a sidebar the user can show or hide; on
+        // iPhone this is the same tab bar as before.
+        .tabViewStyle(.sidebarAdaptable)
+        .sheet(item: $router.paywall) { source in
+            PaywallView(source: source)
+        }
         .overlay {
             if router.isShowingTour {
                 GuidedTourView()

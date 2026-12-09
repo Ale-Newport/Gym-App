@@ -57,7 +57,7 @@ struct TrainingSettingsView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             .pickerStyle(.menu)
-            .tint(Color.appAccent)
+            .tint(Color.appAccentText)
             .frame(minHeight: Metrics.minimumTapTarget)
 
             EnumPickerRow(
@@ -146,7 +146,7 @@ struct TrainingSettingsView: View {
             Text(L("settings.training.section.programming"))
         }
         .listRowBackground(Color.appSurface)
-        .tint(Color.appAccent)
+        .tint(Color.appAccentText)
     }
 
     private var defaultRIR: Int { (model.profile?.experience ?? .beginner).defaultRIR }
@@ -193,7 +193,7 @@ struct TrainingSettingsView: View {
             Text(title).fixedSize(horizontal: false, vertical: true)
         }
         .pickerStyle(.menu)
-        .tint(Color.appAccent)
+        .tint(Color.appAccentText)
         .frame(minHeight: Metrics.minimumTapTarget)
     }
 
@@ -222,7 +222,7 @@ struct TrainingSettingsView: View {
             Text(L("settings.training.section.duringWorkout"))
         }
         .listRowBackground(Color.appSurface)
-        .tint(Color.appAccent)
+        .tint(Color.appAccentText)
     }
 
     // MARK: - Limitations

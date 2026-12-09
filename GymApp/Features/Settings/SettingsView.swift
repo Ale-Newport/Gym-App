@@ -11,6 +11,7 @@ struct SettingsView: View {
     @State private var model = SettingsViewModel()
 
     @Environment(AppEnvironment.self) private var environment
+    @Environment(SubscriptionStore.self) private var subscriptions
 
     init() {}
 
@@ -28,7 +29,21 @@ struct SettingsView: View {
                 }
                 .listRowBackground(Color.appSurface)
 
-                Section(L("settings.section.training")) {
+                Section {
+                    NavigationLink {
+                        SubscriptionSettingsView()
+                    } label: {
+                        SettingsNavigationRow(
+                            systemImage: "flame.fill",
+                            title: L("store.title"),
+                            value: subscriptions.isPro ? L("store.status.active") : L("store.status.free")
+                        )
+                    }
+                    .accessibilityIdentifier("settings.subscription")
+                }
+                .listRowBackground(Color.appSurface)
+
+                section(L("settings.section.training")) {
                     NavigationLink {
                         GoalsSettingsView()
                     } label: {
@@ -59,7 +74,7 @@ struct SettingsView: View {
                 }
                 .listRowBackground(Color.appSurface)
 
-                Section(L("settings.section.nutrition")) {
+                section(L("settings.section.nutrition")) {
                     NavigationLink {
                         NutritionSettingsView()
                     } label: {
@@ -73,7 +88,7 @@ struct SettingsView: View {
                 }
                 .listRowBackground(Color.appSurface)
 
-                Section(L("settings.section.app")) {
+                section(L("settings.section.app")) {
                     NavigationLink {
                         UnitsSettingsView()
                     } label: {
@@ -127,7 +142,7 @@ struct SettingsView: View {
                 }
                 .listRowBackground(Color.appSurface)
 
-                Section(L("settings.section.data")) {
+                section(L("settings.section.data")) {
                     NavigationLink {
                         DataSettingsView()
                     } label: {
@@ -136,8 +151,21 @@ struct SettingsView: View {
                             title: L("settings.data.title")
                         )
                     }
+                    NavigationLink {
+                        PrivacySettingsView()
+                    } label: {
+                        SettingsNavigationRow(
+                            systemImage: "hand.raised",
+                            title: L("privacy.title"),
+                            value: Telemetry.shared.summary
+                        )
+                    }
+                    .accessibilityIdentifier("settings.privacy")
                 }
                 .listRowBackground(Color.appSurface)
+
+                HelpSettingsSection()
+                    .listRowBackground(Color.appSurface)
 
                 Section {
                     NavigationLink {
@@ -208,6 +236,18 @@ struct SettingsView: View {
         let experience = L(profile.experience.localizationKey)
         let weight = model.formatter.weight(profile.currentWeightKg)
         return "\(experience) · \(weight)"
+    }
+
+    /// A section whose header uses `appTextSecondary`. The system header grey only reaches about
+    /// 4.3:1 on Forge's warmer grouped background, just under AA.
+    private func section<Content: View>(
+        _ title: String, @ViewBuilder content: () -> Content
+    ) -> some View {
+        Section {
+            content()
+        } header: {
+            Text(title).foregroundStyle(Color.appTextSecondary)
+        }
     }
 }
 

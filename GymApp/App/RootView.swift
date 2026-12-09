@@ -75,7 +75,12 @@ struct RootView: View {
                 // arguments ask for it, and compiled out of Release entirely.
                 UITestLaunchSupport.prepareIfNeeded(context: modelContext)
                 if let tab = UITestLaunchSupport.initialTab { router.selectedTab = tab }
+                if UITestLaunchSupport.opensProgram {
+                    router.selectedTab = .workout
+                    router.workoutPath.append(WorkoutHubRoute.program)
+                }
             #endif
+            await Telemetry.shared.start(environment: Telemetry.detectEnvironment())
             await environment.bootstrap()
             await AppBootstrap.ensureBaselineRecords(in: modelContext)
             await AppBootstrap.importFoodDatabase(container: environment.modelContainer)

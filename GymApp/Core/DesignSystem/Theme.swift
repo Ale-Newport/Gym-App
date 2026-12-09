@@ -9,15 +9,28 @@ import UIKit
 /// one being a washed-out inversion of the other. Colours are declared in code instead of an asset
 /// catalogue so the whole palette is readable and reviewable in one place.
 extension Color {
-    private static func dynamic(light: UInt32, dark: UInt32) -> Color {
+    /// A light/dark pair, with optional stronger variants used when Increase Contrast is on.
+    private static func dynamic(
+        light: UInt32, dark: UInt32, highContrastLight: UInt32? = nil, highContrastDark: UInt32? = nil
+    ) -> Color {
         Color(
             uiColor: UIColor { traits in
-                traits.userInterfaceStyle == .dark ? UIColor(hex: dark) : UIColor(hex: light)
+                let isDark = traits.userInterfaceStyle == .dark
+                if traits.accessibilityContrast == .high {
+                    if isDark, let highContrastDark { return UIColor(hex: highContrastDark) }
+                    if !isDark, let highContrastLight { return UIColor(hex: highContrastLight) }
+                }
+                return isDark ? UIColor(hex: dark) : UIColor(hex: light)
             })
     }
 
     /// Primary brand accent — a warm, high-energy red-orange.
-    static let appAccent = dynamic(light: 0xF9531D, dark: 0xFF6633)
+    static let appAccent = dynamic(
+        light: 0xF9531D, dark: 0xE8511F, highContrastLight: 0xC63A0E)
+    /// The accent as text, links and tinted-button labels: at least 4.5:1 on every surface and on
+    /// the 14 % accent wash of a secondary button. `appAccent` stays for fills, icons and charts.
+    static let appAccentText = dynamic(
+        light: 0xB8350C, dark: 0xFF6A3D, highContrastLight: 0x9E2D0A, highContrastDark: 0xFF8A63)
     static let appAccentMuted = dynamic(light: 0xFDEAE3, dark: 0x3A1A0F)
 
     /// Secondary accent used for nutrition surfaces, so training and food read as distinct areas.
@@ -33,17 +46,36 @@ extension Color {
     static let appSurfaceElevated = dynamic(light: 0xFFFFFF, dark: 0x1B1E21)
     static let appFill = dynamic(light: 0xEFEDEA, dark: 0x1F2225)
     static let appFillSecondary = dynamic(light: 0xF3F1EE, dark: 0x181B1E)
-    static let appSeparator = dynamic(light: 0xE3E0DB, dark: 0x2A2E32)
+    static let appSeparator = dynamic(
+        light: 0xE3E0DB, dark: 0x2A2E32, highContrastLight: 0x8E8A84, highContrastDark: 0x70767C)
 
     static let appTextPrimary = dynamic(light: 0x111213, dark: 0xF5F5F4)
-    static let appTextSecondary = dynamic(light: 0x5C5F63, dark: 0xA1A5AA)
-    static let appTextTertiary = dynamic(light: 0x8E9296, dark: 0x71767B)
+    static let appTextSecondary = dynamic(
+        light: 0x5C5F63, dark: 0xA1A5AA, highContrastLight: 0x3A3C3F, highContrastDark: 0xD0D3D6)
+    static let appTextTertiary = dynamic(
+        light: 0x64686C, dark: 0x80858A, highContrastLight: 0x55585C, highContrastDark: 0xA9ADB2)
 
     /// Foreground for content sitting on a filled accent surface — a primary button, a selected
-    /// segment, a coloured banner. A literal `Color.white` happens to be right today because every
-    /// accent is dark enough in both themes, but it hard-codes that assumption into forty call
-    /// sites. Changing the accent should not mean auditing all of them.
-    static let appOnAccent = dynamic(light: 0xFFFFFF, dark: 0xFFFFFF)
+    /// segment. White on the bright accent is only 3.3–3.7:1, so it is near-black ink (5.3–6:1),
+    /// except on the darker Increase Contrast accent, where white is the one that reaches 5.2:1.
+    static let appOnAccent = dynamic(
+        light: 0x08090A, dark: 0x08090A, highContrastLight: 0xFFFFFF, highContrastDark: 0x08090A)
+    /// On the nutrition and success greens: ink in both themes (4.8:1 and up; white is 2.2–4.1:1).
+    static let appOnNutrition = dynamic(light: 0x08090A, dark: 0x08090A)
+    /// On the recovery blue and the danger red: white on the darker light-mode fills, ink on the
+    /// brighter dark-mode ones (each at least 4.5:1).
+    static let appOnRecovery = dynamic(light: 0xFFFFFF, dark: 0x08090A)
+    static let appOnDanger = dynamic(light: 0xFFFFFF, dark: 0x08090A)
+
+    /// The foreground that meets AA on a given semantic fill.
+    static func on(_ fill: Color) -> Color {
+        switch fill {
+        case .appNutrition, .appSuccess: .appOnNutrition
+        case .appRecovery: .appOnRecovery
+        case .appDanger: .appOnDanger
+        default: .appOnAccent
+        }
+    }
 
     /// The dimming layer behind a full-screen overlay such as the first-run guide.
     static let appScrim = Color.black.opacity(0.4)
