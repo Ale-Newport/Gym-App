@@ -77,6 +77,8 @@ need no Apple account. To start the app from a known state, pass a fixture on la
 - Every pull request is reviewed by the maintainer ([@Ale-Newport](https://github.com/Ale-Newport)),
   the only person with write access: only they can merge, and only once CI is green.
 - Workflows from outside contributors wait for maintainer approval before they run.
+- The maintainer ships changes with `Tools/ship.sh "type: message" files…`: branch, commit, push
+  and a pull request that merges itself once CI is green.
 - Expect a first response within a week. If a PR goes quiet for longer, a friendly ping is fine.
 
 ## Licence
