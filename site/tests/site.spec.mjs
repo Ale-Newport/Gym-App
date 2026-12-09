@@ -12,11 +12,11 @@ test("the sitemap lists the home page, the legal pages and their Spanish version
 });
 
 for (const path of pages) {
-  test(`${path} loads, has one heading, a language and only same-origin requests`, async ({ page }) => {
+  test(`${path} loads, has one heading, a language and only same-origin requests`, async ({ page, baseURL }) => {
+    const origin = new URL(baseURL).origin;
     const foreign = [];
     page.on("request", (r) => {
-      const url = new URL(r.url());
-      if (url.hostname !== "localhost") foreign.push(r.url());
+      if (new URL(r.url()).origin !== origin) foreign.push(r.url());
     });
     const response = await page.goto(base + path);
     expect(response.status()).toBe(200);

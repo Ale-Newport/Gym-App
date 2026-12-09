@@ -50,8 +50,8 @@ Also set the support URL and email in App Store Connect to match.
 
 ## 4. Website
 
-- [ ] Settings → Pages → Source: **GitHub Actions** (deploys `site/` through `pages.yml`).
-- [ ] After the first deploy, delete `docs/index.html`, `docs/privacy.html`, `docs/site.css`.
+- [x] Settings → Pages → Source: **GitHub Actions** (deploys `site/` through `pages.yml`).
+- [x] After the first deploy, delete `docs/index.html`, `docs/privacy.html`, `docs/site.css`.
 - [ ] When the app is live: set `appStore.id` in `site.config.json` and add Apple's badge artwork
       (see [WEBSITE.md](WEBSITE.md#app-store-badge)).
 
