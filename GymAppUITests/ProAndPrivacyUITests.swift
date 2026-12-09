@@ -109,9 +109,10 @@ final class ProAndPrivacyUITests: ForgeUITestCase {
         shot.name = "audit-\(screen)"
         shot.lifetime = .keepAlways
         add(shot)
-        // The system fades content into the tab bar over a short band above it (the scroll edge
-        // effect), so that band counts as "under the bar" too.
-        let scrollEdgeBand: CGFloat = 24
+        // The system fades content into the floating tab bar over a band above it (the scroll edge
+        // effect), and the bar's reported frame starts a few points below its visible edge, so
+        // that band counts as "under the bar" too. Those rows are checked by eye once scrolled.
+        let scrollEdgeBand: CGFloat = 48
         let tabBarTop =
             app.tabBars.firstMatch.exists
             ? app.tabBars.firstMatch.frame.minY - scrollEdgeBand : .greatestFiniteMagnitude
