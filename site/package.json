@@ -1,0 +1,17 @@
+{
+  "name": "forge-site",
+  "private": true,
+  "type": "module",
+  "description": "Forge's website: a zero-dependency static build. Dev dependencies are for tests only.",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:strict": "node build.mjs --strict",
+    "serve": "node serve.mjs",
+    "test": "playwright test",
+    "lighthouse": "node tests/lighthouse.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "lighthouse": "13.5.0"
+  }
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+{{alternates}}
+{{robots}}
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#08090A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F6F4" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Forge">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="https://ale-newport.github.io{{base}}/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{{ogLocale}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{base}}/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{base}}/assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="{{base}}/assets/site.css">
+{{preload}}
+<script src="{{base}}/assets/site.js" defer></script>
+{{structuredData}}
+</head>
+<body class="{{bodyClass}}" data-nav="{{current}}">
+<a class="skip" href="#main">{{skip}}</a>
+<header class="top">
+  <a class="brand" href="{{home}}" aria-label="Forge">
+    <img src="{{base}}/assets/icons/icon-128.webp" alt="" width="32" height="32">
+    <span>Forge</span>
+  </a>
+  <nav class="top-nav" aria-label="Forge">
+    <a href="{{navWeek}}" data-key="week">{{tNavWeek}}</a>
+    <a href="{{navPro}}" data-key="pro">{{tNavPro}}</a>
+    <a href="{{navPrivacy}}" data-key="privacy">{{tNavPrivacy}}</a>
+    <a href="{{navSupport}}" data-key="support">{{tNavSupport}}</a>
+    <a class="lang" href="{{otherHref}}" hreflang="{{otherLang}}" lang="{{otherLang}}">{{otherLanguage}}</a>
+  </nav>
+</header>
+<main id="main">
+{{content}}
+</main>
+<footer class="foot">
+  {{footer}}
+</footer>
+</body>
+</html>

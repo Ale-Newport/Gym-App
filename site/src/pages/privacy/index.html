@@ -1,0 +1,110 @@
+<!--page {"title": "Privacy Policy · Forge", "description": "How Forge handles your data: no account, everything stored on your device, optional analytics and crash reports that are off until you turn them on.", "nav": "privacy", "bodyClass": "doc-page"} -->
+<article class="doc">
+  <h1>Privacy Policy</h1>
+  <p class="intro">Forge is built so that your training, nutrition and body data never needs to leave your device. There is no account and no Forge server holding your logs. This policy describes exactly what the app stores, what it sends, to whom, and how you control it.</p>
+  {{updatedLine}}
+  <p class="note">Pre-launch version. Details marked <span class="pending">to be confirmed before launch</span> will be completed before Forge is available on the App Store.</p>
+
+  <nav class="toc" aria-labelledby="toc-h">
+    <h2 id="toc-h">On this page</h2>
+    <ol>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#who">Who is responsible</a></li>
+      <li><a href="#on-device">Data stored on your device</a></li>
+      <li><a href="#sent">What leaves your device</a></li>
+      <li><a href="#analytics">Optional analytics</a></li>
+      <li><a href="#crash">Optional crash reports</a></li>
+      <li><a href="#purchases">Purchases</a></li>
+      <li><a href="#health">Apple Health, camera and notifications</a></li>
+      <li><a href="#rights">Your choices and rights</a></li>
+      <li><a href="#other">Children, changes and contact</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="summary">Summary</h2>
+  <ul>
+    <li><strong>No account.</strong> Forge never asks for your name, email address or a password.</li>
+    <li><strong>On your device.</strong> Your profile, programmes, workouts, food log, body weight and settings are stored in the app's own storage on your iPhone or iPad.</li>
+    <li><strong>No ads, no tracking, no sale of data.</strong> Forge contains no advertising and does not track you across other companies' apps or websites.</li>
+    <li><strong>Two optional services, off by default.</strong> Anonymous usage analytics and crash reports are each sent only if you switch them on, and never contain your training, nutrition, body or health data.</li>
+    <li><strong>You are in control.</strong> Export everything, erase everything, or change your consent at any time in Settings.</li>
+  </ul>
+
+  <h2 id="who">Who is responsible</h2>
+  <p>Forge is operated by {{pending:operator}}, who is responsible for the processing described in this policy. For privacy questions or requests, write to {{pending:privacyEmail}}. For anything that does not involve personal information, you can also open an issue at <a href="{{issuesUrl}}">GitHub</a>.</p>
+
+  <h2 id="on-device">Data stored on your device</h2>
+  <p>This information is created by you and stays in Forge's storage on your device. It is not sent to us or to anyone else.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Data</th><th scope="col">Why</th></tr></thead>
+      <tbody>
+        <tr><td>Profile: name or nickname you choose, date of birth, sex, height, body weight, experience, goals</td><td>To build your programme and calculate nutrition targets</td></tr>
+        <tr><td>Training: programmes, workouts, every set, personal records, recovery check-ins</td><td>To run sessions, track progress and set the next targets</td></tr>
+        <tr><td>Nutrition: food log, custom foods, saved meals, recipes, targets, water</td><td>To track intake against your targets</td></tr>
+        <tr><td>Settings and preferences</td><td>To remember how you use the app</td></tr>
+        <tr><td>A small summary for widgets (next workout, today's macros, streak)</td><td>To show widgets on your Home and Lock Screens</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The data is protected by iOS file encryption and is included in your device backups (iCloud Backup or a computer) in the same way as any other app's data, under Apple's terms. Forge does not sync your data through iCloud or any other service. Deleting the app deletes this data from the device.</p>
+
+  <h2 id="sent">What leaves your device</h2>
+  <p>Forge works fully offline. It connects to the internet only in these cases:</p>
+  <ul>
+    <li><strong>Online food search and barcode scanning</strong>, when you use them. The search text or the barcode number is sent to <a href="https://world.openfoodfacts.org">Open Food Facts</a>, an open food database, to look up the product. Nothing else is sent with it, and no identifier is attached.</li>
+    <li><strong>The App Store</strong>, when you view or buy Forge Pro or restore a purchase. This is handled by Apple; see <a href="#purchases">Purchases</a>.</li>
+    <li><strong>Usage analytics</strong>, only if you turn them on. See <a href="#analytics">Optional analytics</a>.</li>
+    <li><strong>Crash reports</strong>, only if you turn them on. See <a href="#crash">Optional crash reports</a>.</li>
+    <li><strong>Data you choose to share</strong>, such as an exported backup you save to Files or send to someone. Where it goes is your decision.</li>
+  </ul>
+  <p>As with any connection to an internet service, the service you connect to receives your device's IP address in order to answer.</p>
+
+  <h2 id="analytics">Optional analytics</h2>
+  <p>If you switch on <strong>Share usage statistics</strong> (during setup or in Settings › Privacy), Forge sends anonymous events that tell us which features are used and where people get stuck, so we can improve the app. The service is <a href="https://posthog.com">PostHog</a>, using its European Union data region.</p>
+  <h3>What is sent</h3>
+  <ul>
+    <li>Events such as "setup completed", "workout started", "workout completed", "paywall viewed" or "purchase completed".</li>
+    <li>Coarse details attached to them: codes (for example which setup step, or which plan), counts, yes/no flags, and workout length as a range (for example "30–60 minutes").</li>
+    <li>App version, iOS version, device model, language and a random identifier created on your device for analytics only. The identifier is not linked to your name, your Apple Account or any other app.</li>
+  </ul>
+  <h3>What is never sent</h3>
+  <p>Your profile, body measurements, weights lifted, sets, food, health data, search terms, anything you type, screenshots or screen recordings. Forge does not create a profile of you in PostHog, and PostHog is configured not to look up a location from your IP address.</p>
+  <h3>Legal basis and retention</h3>
+  <p>Your consent. You can withdraw it at any time in Settings › Privacy: sending stops immediately and the random identifier is deleted from your device. Analytics events are kept for {{pending:analyticsRetention}}.</p>
+
+  <h2 id="crash">Optional crash reports</h2>
+  <p>If you switch on <strong>Send crash reports</strong>, Forge sends a technical report when the app crashes, freezes or hits an internal error, plus a sample of performance measurements, so we can find and fix problems. The service is <a href="https://sentry.io">Sentry</a>; the data region is {{pending:sentryRegion}}.</p>
+  <ul>
+    <li><strong>Sent:</strong> the technical error and where in the code it happened, app version, iOS version, device model, the app's environment (for example TestFlight) and the last few screens opened.</li>
+    <li><strong>Never sent:</strong> screenshots, the contents of the screen, your data, anything you type, user identifiers, and file paths from your device, which are removed before sending.</li>
+  </ul>
+  <p>Legal basis: your consent, which you can withdraw in Settings › Privacy at any time. Reports are kept for {{pending:diagnosticsRetention}}.</p>
+
+  <h2 id="purchases">Purchases</h2>
+  <p>Forge Pro is sold through the App Store. Apple processes the payment, and we never see your name, email address or payment details. The app receives a signed record of your subscription from Apple and checks it on your device to unlock Pro; there is no Forge server involved. Apple's handling of your data is described in <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</p>
+
+  <h2 id="health">Apple Health, camera and notifications</h2>
+  <ul>
+    <li><strong>Apple Health</strong> is off until you connect it, and you choose each type of data in Apple's own permission screen. Forge can read body weight, height, active energy, steps, sleep and workouts, and write the workouts and weights you log. Health data is used only on your device, is never sent anywhere and is never used for advertising. You can revoke access in the Health app at any time.</li>
+    <li><strong>The camera</strong> is used only to read barcodes on food packaging. Images are processed on the device and are never stored or sent.</li>
+    <li><strong>Notifications</strong> are scheduled on your device. There is no push server.</li>
+  </ul>
+
+  <h2 id="rights">Your choices and rights</h2>
+  <p>Because your data stays on your device, you can act on it directly:</p>
+  <ul>
+    <li><strong>Access and portability:</strong> Settings › Data › Export data creates a complete backup file, or CSV and JSON files of your training and nutrition.</li>
+    <li><strong>Correction:</strong> edit any entry in the app.</li>
+    <li><strong>Erasure:</strong> Settings › Data › Reset all data erases everything; deleting the app does too.</li>
+    <li><strong>Consent:</strong> Settings › Privacy turns analytics and crash reports on or off.</li>
+  </ul>
+  <p>Depending on where you live (for example under the EU or UK General Data Protection Regulation, or US state privacy laws), you may also have the right to ask us for access to, correction or deletion of personal data held by our service providers, to object to or restrict processing, and to complain to your data protection authority. Analytics and crash reports carry no name, email or account, so we usually cannot tell which reports are yours; withdrawing consent stops any further sending. To make a request, contact {{pending:privacyEmail}}.</p>
+  <p>Forge does not sell or share personal information for cross-context behavioural advertising, and does not use the App Tracking Transparency framework because it does not track you.</p>
+
+  <h2 id="other">Children, changes and contact</h2>
+  <p>Forge is a general fitness app for adults and is not directed at children.</p>
+  <p>If this policy changes, the new version will be published on this page with a new date, and material changes will be explained in the app's release notes.</p>
+  <p>Questions: {{pending:privacyEmail}}. Postal address: {{pending:postalAddress}}.</p>
+  <p>See also: <a href="{{link:/data-privacy/}}">Your data, step by step</a> · <a href="{{link:/terms/}}">Terms of Use</a></p>
+</article>

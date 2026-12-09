@@ -1,0 +1,23 @@
+{
+  "siteUrl": "https://ale-newport.github.io",
+  "basePath": "/Gym-App",
+  "name": "Forge",
+  "repoUrl": "https://github.com/Ale-Newport/Gym-App",
+  "issuesUrl": "https://github.com/Ale-Newport/Gym-App/issues",
+  "copyrightHolder": "Alejandro Newport Diaz",
+  "lastUpdated": "2026-12-09",
+  "appStore": {
+    "id": null,
+    "preorder": false
+  },
+  "pending": {
+    "supportEmail": null,
+    "privacyEmail": null,
+    "operator": null,
+    "postalAddress": null,
+    "governingLaw": null,
+    "sentryRegion": null,
+    "analyticsRetention": null,
+    "diagnosticsRetention": null
+  }
+}
