@@ -66,6 +66,7 @@ npm test                 # builds, serves on :4173 and runs Playwright (desktop 
 npm run serve &          # then, for Lighthouse:
 node tests/lighthouse.mjs            # desktop
 node tests/lighthouse.mjs --mobile   # mobile; reports in site/lighthouse/
+npm run test:live        # the same Playwright checks against the published site
 ```
 
 The build itself (`node build.mjs`) already fails on a broken link or anchor, a missing title,

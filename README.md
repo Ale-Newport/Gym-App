@@ -9,6 +9,7 @@
 **An open-source iPhone and iPad gym coach that writes your training plan, tells you what to lift next and why, and tracks your nutrition — on your device, with no account.**
 
 [![CI](https://github.com/Ale-Newport/Gym-App/actions/workflows/ci.yml/badge.svg)](https://github.com/Ale-Newport/Gym-App/actions/workflows/ci.yml)
+[![Website](https://github.com/Ale-Newport/Gym-App/actions/workflows/pages.yml/badge.svg)](https://ale-newport.github.io/Gym-App/)
 [![Release](https://img.shields.io/github/v/release/Ale-Newport/Gym-App?sort=semver)](https://github.com/Ale-Newport/Gym-App/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-iOS%2018%2B%20·%20iPadOS-lightgrey?logo=apple)
@@ -108,13 +109,16 @@ flowchart LR
 
 | Directory | Responsibility |
 | --- | --- |
-| `GymApp/Features/` | Onboarding, workouts, exercises, nutrition and progress |
+| `GymApp/Features/` | Onboarding, workouts, exercises, nutrition, progress, settings and Forge Pro |
 | `GymApp/Domain/` | Training, nutrition and analytics logic |
 | `GymApp/Data/` | Repositories and reference catalogues |
-| `GymApp/Core/` | Persistence, design system and platform integrations |
+| `GymApp/Core/` | Persistence, design system, opt-in telemetry and platform integrations |
 | `GymApp/Resources/` | Exercise media, translations and bundled food data |
 | `GymAppWidgets/` | Widgets and Live Activity |
 | `GymAppTests/` + `GymAppUITests/` | Unit and interface tests |
+| `StoreKit/` | Local StoreKit test configuration for the Forge Pro subscriptions |
+| `site/` | The website: landing page, privacy, terms, support and FAQ (EN + ES) |
+| `Tools/` | Localisation pipeline, screenshots, temporary simulators, dSYM upload |
 
 ## Tests and screenshots
 
@@ -133,11 +137,15 @@ workouts, navigation, nutrition, the paywall and privacy settings, and run Xcode
 `Tools/with-temp-sim.sh` runs any of them on a throwaway simulator that is deleted afterwards. See
 [testing](docs/TESTING.md).
 
+The website builds with Node alone and is checked by Playwright on every pull request
+(`cd site && npm ci && npm test`); merging to `main` deploys it to
+[GitHub Pages](https://ale-newport.github.io/Gym-App/). See [the website guide](docs/WEBSITE.md).
+
 The screenshot script creates temporary simulators of the device types listed in `Tools/screenshots.sh` and deletes them afterwards. More languages and device captures are available in [Screenshots/](Screenshots/).
 
 ## Further reading
 
-The [engineering guide](docs/ENGINEERING.md) covers the algorithms, datasets, localisation, architecture and release workflow. Also see [privacy](docs/PRIVACY.md), [licences and attribution](docs/LICENSES.md), the [algorithm reference](docs/ALGORITHMS.md), [subscriptions and StoreKit](docs/SUBSCRIPTIONS.md), [analytics and crash reporting](docs/ANALYTICS.md), [testing](docs/TESTING.md), [the website](docs/WEBSITE.md), [App Store submission](docs/APP_STORE.md) and the [launch checklist](docs/RELEASE_CHECKLIST.md).
+The [engineering guide](docs/ENGINEERING.md) covers the algorithms, datasets, localisation, architecture and release workflow. Also see [privacy](docs/PRIVACY.md), [licences and attribution](docs/LICENSES.md), the [algorithm reference](docs/ALGORITHMS.md), [subscriptions and StoreKit](docs/SUBSCRIPTIONS.md), [analytics and crash reporting](docs/ANALYTICS.md), [testing](docs/TESTING.md), [the website](docs/WEBSITE.md), [App Store submission](docs/APP_STORE.md) and the [release checklist](docs/RELEASE_CHECKLIST.md).
 
 ## Contributing
 

@@ -8,6 +8,7 @@
     "build:strict": "node build.mjs --strict",
     "serve": "node serve.mjs",
     "test": "playwright test",
+    "test:live": "node build.mjs && SITE_URL=https://ale-newport.github.io playwright test",
     "lighthouse": "node tests/lighthouse.mjs"
   },
   "devDependencies": {

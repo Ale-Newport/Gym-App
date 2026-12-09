@@ -60,6 +60,7 @@ npm ci
 node build.mjs            # build and check links, titles, headings, images
 node serve.mjs            # http://localhost:4173/Gym-App/
 npm test                  # Playwright
+npm run test:live         # Playwright against https://ale-newport.github.io/Gym-App/
 node tests/lighthouse.mjs [--mobile]
 ```
 
@@ -69,9 +70,8 @@ node tests/lighthouse.mjs [--mobile]
 it also uploads `_site` and deploys it. All actions are GitHub-owned and pinned by commit SHA;
 the deploy job alone gets `pages: write` and `id-token: write`.
 
-One-time switch (repository owner): **Settings → Pages → Build and deployment → Source: GitHub
-Actions**. Until then GitHub keeps serving the old `docs/` site. After the first successful
-deploy, `docs/index.html`, `docs/privacy.html` and `docs/site.css` can be deleted: they describe
-the app before analytics and Forge Pro existed.
+The repository's Pages source is **GitHub Actions** (Settings → Pages), and only `main` may deploy
+to the `github-pages` environment. The first site, a single page served from `docs/`, has been
+removed; its `privacy.html` address redirects to `/privacy/`.
 
 The website itself sets no cookies, loads nothing from third parties and has no analytics.
