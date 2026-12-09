@@ -109,11 +109,19 @@ final class ProAndPrivacyUITests: ForgeUITestCase {
         shot.name = "audit-\(screen)"
         shot.lifetime = .keepAlways
         add(shot)
-        let tabBarTop = app.tabBars.firstMatch.exists ? app.tabBars.firstMatch.frame.minY : .greatestFiniteMagnitude
+        // The system fades content into the tab bar over a short band above it (the scroll edge
+        // effect), so that band counts as "under the bar" too.
+        let scrollEdgeBand: CGFloat = 24
+        let tabBarTop =
+            app.tabBars.firstMatch.exists
+            ? app.tabBars.firstMatch.frame.minY - scrollEdgeBand : .greatestFiniteMagnitude
         try app.performAccessibilityAudit { issue in
-            // Text scrolled under the translucent tab bar is measured against the blur, not against
-            // its own background: a false contrast failure that moves with the scroll position.
-            if issue.auditType == .contrast, let frame = issue.element?.frame, frame.maxY > tabBarTop {
+            // Text scrolled under the floating tab bar is measured against the blur and cut by the
+            // bar, not by its own frame: false contrast and clipping failures that move with the
+            // scroll position and the day's data.
+            if [.contrast, .textClipped].contains(issue.auditType), let frame = issue.element?.frame,
+                frame.maxY > tabBarTop
+            {
                 print("AUDIT-SKIPPED (under tab bar)", screen, issue.element?.label ?? "")
                 return true
             }
