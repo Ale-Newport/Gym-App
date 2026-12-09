@@ -74,10 +74,9 @@ need no Apple account. To start the app from a known state, pass a fixture on la
 
 ## Review and merging
 
-- Every pull request is reviewed by the code owner ([@Ale-Newport](https://github.com/Ale-Newport))
-  and needs that approval plus green CI before it can be merged. Pushing new commits dismisses an
-  earlier approval.
-- Workflows from first-time contributors wait for maintainer approval before they run.
+- Every pull request is reviewed by the maintainer ([@Ale-Newport](https://github.com/Ale-Newport)),
+  the only person with write access: only they can merge, and only once CI is green.
+- Workflows from outside contributors wait for maintainer approval before they run.
 - Expect a first response within a week. If a PR goes quiet for longer, a friendly ping is fine.
 
 ## Licence

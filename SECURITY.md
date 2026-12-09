@@ -48,5 +48,6 @@ findings in third-party services (report those to Open Food Facts, PostHog, Sent
 - Dependabot alerts and security updates are on; Actions are restricted to GitHub-owned actions
   pinned to full commit SHAs, and workflows get a read-only token.
 - CodeQL analyses the Swift and Python code.
-- Every branch is covered by a ruleset: no force pushes, no deletions, and changes land only
-  through pull requests approved by the code owner.
+- Every branch is covered by a ruleset: only the maintainer can create or update branches, no
+  force pushes, no deletions, and `main` changes only through pull requests with green CI that
+  the maintainer merges. Workflows from outside contributors need the maintainer's approval to run.
