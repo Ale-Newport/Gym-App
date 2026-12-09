@@ -21,20 +21,26 @@ Once a fix ships, the advisory is published with credit to you unless you prefer
 
 ## Scope
 
-Forge runs entirely on the device. It has no account, no server and no analytics, so the realistic
-attack surface is small:
+Forge runs entirely on the device. It has no account and no server of its own; analytics and crash
+reports are opt-in and carry no user content. The realistic attack surface is small:
 
 - **Data at rest** — the SwiftData store, the App Group container shared with the widget, and
   export / backup files (`Core/Persistence`).
 - **Backup import** — parsing a JSON backup or CSV file that someone else crafted.
-- **The one network call** — the optional Open Food Facts lookup (`Data/FoodDatabase`), which must
-  degrade safely on any malformed or hostile response.
+- **Network calls** — the optional Open Food Facts lookup (`Data/FoodDatabase`), which must
+  degrade safely on any malformed or hostile response; and, only after opt-in, PostHog and Sentry
+  (`Core/Telemetry`), which must never carry user content, paths or identifiers beyond their own.
+- **Forge Pro entitlement** — StoreKit 2 verification in `Core/Store/SubscriptionStore.swift`: an
+  unverified, revoked or expired transaction must never unlock Pro, and the cached state must never
+  outlive the subscription's expiry date.
+- **The website** — `site/`, static HTML with no third-party code, built and deployed by
+  `.github/workflows/pages.yml`.
 - **Permissions** — HealthKit, camera (barcode scanning) and notifications, each of which must stay
   off until the user enables it.
 - **The build and release pipeline** — GitHub Actions workflows and repository configuration.
 
 Out of scope: problems that need a jailbroken device or physical access to an unlocked one, and
-findings in third-party services (report those to Open Food Facts or Apple directly).
+findings in third-party services (report those to Open Food Facts, PostHog, Sentry or Apple directly).
 
 ## How the repository is protected
 

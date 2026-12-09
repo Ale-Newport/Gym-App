@@ -114,5 +114,22 @@ AVFoundation, Vision and ImageIO are used under the Apple Developer Program Lice
 
 ## 7. Third-party code dependencies
 
-**None.** Forge has no Swift Package, CocoaPods or Carthage dependencies. Everything outside Apple's
-SDKs is written in this repository.
+Two Swift packages, both MIT-licensed, both used only for the opt-in telemetry in
+`GymApp/Core/Telemetry/` and inert unless the user consents and the build carries keys:
+
+| Package | Version (exact pin in `project.yml`) | Licence | Used for |
+|---|---|---|---|
+| [PostHog iOS](https://github.com/PostHog/posthog-ios) | 4.5.1 | MIT | Anonymous usage analytics, after opt-in |
+| [Sentry Cocoa](https://github.com/getsentry/sentry-cocoa) | 9.36.1 | MIT | Crash and hang reports, after opt-in |
+
+MIT requires their copyright and permission notices to travel with the binary; they are listed in
+Settings › Legal and privacy › Third-party licences and on the website's licences page. StoreKit 2 (Forge Pro) is an Apple
+framework and needs no package.
+
+## 8. Website
+
+`site/` is plain HTML, CSS and a few lines of JavaScript written for this repository, under the MIT
+Licence like the rest of the code. It loads no third-party code, fonts, analytics or cookies. Its
+images are screenshots of the app and the app icon (the icon and the exercise media in them are
+all rights reserved, as above). The test tooling in `site/package.json` (Playwright, Lighthouse) is
+used in development and CI only and is not shipped.
