@@ -1,0 +1,1124 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T12:00:00Z",
+  "title": "Design System: Forge",
+  "extensions": {
+    "colorMeta": {
+      "forge-orange": {
+        "role": "primary",
+        "displayName": "Forge Orange",
+        "canonical": "#F9531D",
+        "tonalRamp": [
+          "#160603",
+          "#460F01",
+          "#771E00",
+          "#A93105",
+          "#E0440B",
+          "#F67D5B",
+          "#FFB49F",
+          "#FEE9E3"
+        ]
+      },
+      "forge-orange-dark": {
+        "role": "primary",
+        "displayName": "Forge Orange (dark)",
+        "canonical": "#E8511F",
+        "tonalRamp": [
+          "#160704",
+          "#461001",
+          "#762002",
+          "#A83308",
+          "#DE4710",
+          "#F18160",
+          "#FBB6A2",
+          "#FFE9E3"
+        ]
+      },
+      "forge-orange-contrast": {
+        "role": "primary",
+        "displayName": "Forge Orange (Increase Contrast, light)",
+        "canonical": "#C63A0E",
+        "tonalRamp": [
+          "#150704",
+          "#441205",
+          "#771D01",
+          "#AA2F07",
+          "#D94D26",
+          "#ED8368",
+          "#F8B7A5",
+          "#FFE9E3"
+        ]
+      },
+      "ember-text": {
+        "role": "primary",
+        "displayName": "Ember Text",
+        "canonical": "#B8350C",
+        "tonalRamp": [
+          "#150705",
+          "#431307",
+          "#771D02",
+          "#AA2F08",
+          "#D5512E",
+          "#EA866B",
+          "#F6B8A7",
+          "#FFE9E3"
+        ]
+      },
+      "ember-text-dark": {
+        "role": "primary",
+        "displayName": "Ember Text (dark)",
+        "canonical": "#FF6A3D",
+        "tonalRamp": [
+          "#150704",
+          "#451102",
+          "#752104",
+          "#AA3100",
+          "#DC4917",
+          "#F08262",
+          "#FAB7A3",
+          "#FEE9E3"
+        ]
+      },
+      "ember-text-contrast": {
+        "role": "primary",
+        "displayName": "Ember Text (Increase Contrast, light)",
+        "canonical": "#9E2D0A",
+        "tonalRamp": [
+          "#140805",
+          "#40160C",
+          "#72240F",
+          "#A63515",
+          "#CD593B",
+          "#E38A72",
+          "#F2BAAB",
+          "#FEE9E4"
+        ]
+      },
+      "ember-text-contrast-dark": {
+        "role": "primary",
+        "displayName": "Ember Text (Increase Contrast, dark)",
+        "canonical": "#FF8A63",
+        "tonalRamp": [
+          "#130805",
+          "#3F170A",
+          "#712608",
+          "#A5380A",
+          "#CC5C35",
+          "#E18B6F",
+          "#F0BBAA",
+          "#FDEAE3"
+        ]
+      },
+      "ember-wash": {
+        "role": "primary",
+        "displayName": "Ember Wash",
+        "canonical": "#FDEAE3",
+        "tonalRamp": [
+          "#0C0B0A",
+          "#2A2421",
+          "#4A3F3B",
+          "#6D5D57",
+          "#8F7E78",
+          "#AFA29D",
+          "#CFC7C4",
+          "#F1EEED"
+        ]
+      },
+      "ember-wash-dark": {
+        "role": "primary",
+        "displayName": "Ember Wash (dark)",
+        "canonical": "#3A1A0F",
+        "tonalRamp": [
+          "#0E0A09",
+          "#2F211C",
+          "#553B32",
+          "#7C574A",
+          "#A0786A",
+          "#BC9D93",
+          "#D8C4BE",
+          "#F4EDEA"
+        ]
+      },
+      "on-accent": {
+        "role": "primary",
+        "displayName": "On Orange (app)",
+        "canonical": "#08090A",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "web-on-accent": {
+        "role": "primary",
+        "displayName": "On Orange (website)",
+        "canonical": "#08090A",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242526",
+          "#414243",
+          "#606163",
+          "#818284",
+          "#A4A5A6",
+          "#C8C9CA",
+          "#EEEEEF"
+        ]
+      },
+      "nutrition-green": {
+        "role": "secondary",
+        "displayName": "Field Green",
+        "canonical": "#1E9E62",
+        "tonalRamp": [
+          "#040E08",
+          "#022E18",
+          "#03502E",
+          "#0D7446",
+          "#179A5F",
+          "#6AB98A",
+          "#A9D6B9",
+          "#E4F3E9"
+        ]
+      },
+      "nutrition-green-dark": {
+        "role": "secondary",
+        "displayName": "Field Green (dark)",
+        "canonical": "#35C77F",
+        "tonalRamp": [
+          "#040E07",
+          "#002E18",
+          "#064F2E",
+          "#017444",
+          "#059B5D",
+          "#5EBB86",
+          "#A4D7B7",
+          "#E2F4E8"
+        ]
+      },
+      "nutrition-wash": {
+        "role": "secondary",
+        "displayName": "Field Green Wash",
+        "canonical": "#E4F4EC",
+        "tonalRamp": [
+          "#0A0C0B",
+          "#212624",
+          "#3B4540",
+          "#57655E",
+          "#78867F",
+          "#9DA8A3",
+          "#C4CBC8",
+          "#EDEFEE"
+        ]
+      },
+      "nutrition-wash-dark": {
+        "role": "secondary",
+        "displayName": "Field Green Wash (dark)",
+        "canonical": "#0E2A1D",
+        "tonalRamp": [
+          "#090C0A",
+          "#1D2822",
+          "#33473D",
+          "#4C6959",
+          "#6C8B7A",
+          "#95AC9F",
+          "#BFCDC5",
+          "#EBF0ED"
+        ]
+      },
+      "recovery-blue": {
+        "role": "tertiary",
+        "displayName": "Recovery Blue",
+        "canonical": "#3B70D6",
+        "tonalRamp": [
+          "#060B16",
+          "#102348",
+          "#1A3D83",
+          "#275ABE",
+          "#477EE5",
+          "#7AA4F3",
+          "#AFCAFA",
+          "#E6EFFE"
+        ]
+      },
+      "recovery-blue-dark": {
+        "role": "tertiary",
+        "displayName": "Recovery Blue (dark)",
+        "canonical": "#5B92F5",
+        "tonalRamp": [
+          "#060B15",
+          "#112446",
+          "#1B3E7F",
+          "#285CB9",
+          "#497FE0",
+          "#7BA5EF",
+          "#B0CAF7",
+          "#E6EFFE"
+        ]
+      },
+      "recovery-wash": {
+        "role": "tertiary",
+        "displayName": "Recovery Blue Wash",
+        "canonical": "#E7EDFB",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#232529",
+          "#3E424A",
+          "#5C616D",
+          "#7D828F",
+          "#A1A5AF",
+          "#C6C9CF",
+          "#EDEEF0"
+        ]
+      },
+      "recovery-wash-dark": {
+        "role": "tertiary",
+        "displayName": "Recovery Blue Wash (dark)",
+        "canonical": "#111E38",
+        "tonalRamp": [
+          "#090B0F",
+          "#1F2531",
+          "#374257",
+          "#516180",
+          "#7183A3",
+          "#98A6BF",
+          "#C1C9D9",
+          "#ECEFF4"
+        ]
+      },
+      "chalk-ground": {
+        "role": "neutral",
+        "displayName": "Chalk Ground",
+        "canonical": "#F7F6F4",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252524",
+          "#424241",
+          "#62615F",
+          "#838280",
+          "#A5A5A3",
+          "#C9C9C8",
+          "#EEEEEE"
+        ]
+      },
+      "iron-ground": {
+        "role": "neutral",
+        "displayName": "Iron Ground",
+        "canonical": "#08090A",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242526",
+          "#414243",
+          "#606163",
+          "#818284",
+          "#A4A5A6",
+          "#C8C9CA",
+          "#EEEEEF"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Graphite Surface",
+        "canonical": "#131517",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242526",
+          "#404244",
+          "#5F6164",
+          "#808385",
+          "#A3A5A7",
+          "#C8C9CA",
+          "#EEEEEF"
+        ]
+      },
+      "surface-raised-dark": {
+        "role": "neutral",
+        "displayName": "Graphite Raised",
+        "canonical": "#1B1E21",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#242527",
+          "#404245",
+          "#5E6265",
+          "#7F8387",
+          "#A2A5A8",
+          "#C7C9CB",
+          "#EEEEEF"
+        ]
+      },
+      "fill": {
+        "role": "neutral",
+        "displayName": "Warm Fill",
+        "canonical": "#EFEDEA",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#262524",
+          "#434240",
+          "#63615E",
+          "#84827F",
+          "#A6A5A3",
+          "#CAC9C8",
+          "#EFEEEE"
+        ]
+      },
+      "fill-dark": {
+        "role": "neutral",
+        "displayName": "Graphite Fill",
+        "canonical": "#1F2225",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#242526",
+          "#404245",
+          "#5E6265",
+          "#7F8386",
+          "#A2A5A8",
+          "#C7C9CB",
+          "#EEEEEF"
+        ]
+      },
+      "fill-secondary": {
+        "role": "neutral",
+        "displayName": "Warm Fill Secondary",
+        "canonical": "#F3F1EE",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#262524",
+          "#434240",
+          "#63615E",
+          "#84827F",
+          "#A6A5A3",
+          "#CAC9C8",
+          "#EFEEEE"
+        ]
+      },
+      "fill-secondary-dark": {
+        "role": "neutral",
+        "displayName": "Graphite Fill Secondary",
+        "canonical": "#181B1E",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#242527",
+          "#404245",
+          "#5E6265",
+          "#7F8387",
+          "#A2A5A8",
+          "#C7C9CB",
+          "#EEEEEF"
+        ]
+      },
+      "separator": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#E3E0DB",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#262523",
+          "#43423F",
+          "#63615C",
+          "#85827D",
+          "#A7A5A1",
+          "#CAC9C7",
+          "#EFEEED"
+        ]
+      },
+      "separator-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "#2A2E32",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#242527",
+          "#3F4245",
+          "#5D6266",
+          "#7E8388",
+          "#A2A5A9",
+          "#C7C9CC",
+          "#EEEEEF"
+        ]
+      },
+      "separator-contrast": {
+        "role": "neutral",
+        "displayName": "Hairline (Increase Contrast, light)",
+        "canonical": "#8E8A84",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#262523",
+          "#44423E",
+          "#64615B",
+          "#86827C",
+          "#A8A4A0",
+          "#CBC9C6",
+          "#EFEEED"
+        ]
+      },
+      "separator-contrast-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (Increase Contrast, dark)",
+        "canonical": "#70767C",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#232527",
+          "#3E4247",
+          "#5C6268",
+          "#7D8389",
+          "#A1A6AA",
+          "#C7C9CC",
+          "#EDEEEF"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#111213",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252526",
+          "#414243",
+          "#606163",
+          "#818284",
+          "#A4A5A6",
+          "#C8C9CA",
+          "#EEEEEF"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "#F5F5F4",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#A5A5A4",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "#5C5F63",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#242527",
+          "#404245",
+          "#5E6165",
+          "#7F8387",
+          "#A3A5A8",
+          "#C8C9CB",
+          "#EEEEEF"
+        ]
+      },
+      "ink-secondary-dark": {
+        "role": "neutral",
+        "displayName": "Ink Secondary (dark)",
+        "canonical": "#A1A5AA",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#242527",
+          "#404245",
+          "#5E6266",
+          "#7F8387",
+          "#A2A5A9",
+          "#C7C9CB",
+          "#EEEEEF"
+        ]
+      },
+      "ink-secondary-contrast": {
+        "role": "neutral",
+        "displayName": "Ink Secondary (Increase Contrast, light)",
+        "canonical": "#3A3C3F",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242526",
+          "#414244",
+          "#5F6165",
+          "#808286",
+          "#A3A5A8",
+          "#C8C9CB",
+          "#EEEEEF"
+        ]
+      },
+      "ink-secondary-contrast-dark": {
+        "role": "neutral",
+        "displayName": "Ink Secondary (Increase Contrast, dark)",
+        "canonical": "#D0D3D6",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242526",
+          "#404244",
+          "#5F6164",
+          "#808385",
+          "#A3A5A7",
+          "#C8C9CA",
+          "#EEEEEF"
+        ]
+      },
+      "ink-tertiary": {
+        "role": "neutral",
+        "displayName": "Ink Tertiary",
+        "canonical": "#6E7276",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#242527",
+          "#404245",
+          "#5E6266",
+          "#7F8387",
+          "#A2A5A9",
+          "#C7C9CB",
+          "#EEEEEF"
+        ]
+      },
+      "ink-tertiary-dark": {
+        "role": "neutral",
+        "displayName": "Ink Tertiary (dark)",
+        "canonical": "#80858A",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#232527",
+          "#3F4246",
+          "#5D6267",
+          "#7E8388",
+          "#A2A5A9",
+          "#C7C9CC",
+          "#EEEEEF"
+        ]
+      },
+      "ink-tertiary-contrast": {
+        "role": "neutral",
+        "displayName": "Ink Tertiary (Increase Contrast, light)",
+        "canonical": "#55585C",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#242527",
+          "#404245",
+          "#5E6166",
+          "#7F8387",
+          "#A3A5A8",
+          "#C8C9CB",
+          "#EEEEEF"
+        ]
+      },
+      "ink-tertiary-contrast-dark": {
+        "role": "neutral",
+        "displayName": "Ink Tertiary (Increase Contrast, dark)",
+        "canonical": "#A9ADB2",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#242527",
+          "#404245",
+          "#5E6266",
+          "#7F8387",
+          "#A2A5A9",
+          "#C7C9CB",
+          "#EEEEEF"
+        ]
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Success",
+        "canonical": "#1B8F4D",
+        "tonalRamp": [
+          "#050E07",
+          "#062D16",
+          "#085028",
+          "#06753B",
+          "#2B9A57",
+          "#70B885",
+          "#ACD5B6",
+          "#E5F3E8"
+        ]
+      },
+      "success-dark": {
+        "role": "status",
+        "displayName": "Success (dark)",
+        "canonical": "#35C77F",
+        "tonalRamp": [
+          "#040E07",
+          "#002E18",
+          "#064F2E",
+          "#017444",
+          "#059B5D",
+          "#5EBB86",
+          "#A4D7B7",
+          "#E2F4E8"
+        ]
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Warning Amber",
+        "canonical": "#B8730B",
+        "tonalRamp": [
+          "#110A04",
+          "#371F00",
+          "#5D3805",
+          "#895301",
+          "#B57004",
+          "#CE995F",
+          "#E3C3A1",
+          "#F8ECE1"
+        ]
+      },
+      "warning-dark": {
+        "role": "status",
+        "displayName": "Warning Amber (dark)",
+        "canonical": "#E8A33D",
+        "tonalRamp": [
+          "#110A03",
+          "#352001",
+          "#5B3A00",
+          "#845606",
+          "#AF740C",
+          "#CD9A57",
+          "#E2C49E",
+          "#F7EDE0"
+        ]
+      },
+      "danger": {
+        "role": "status",
+        "displayName": "Danger",
+        "canonical": "#C42D2D",
+        "tonalRamp": [
+          "#150605",
+          "#450F0E",
+          "#7C1214",
+          "#B4181E",
+          "#DC4641",
+          "#F08076",
+          "#FAB5AD",
+          "#FFE9E6"
+        ]
+      },
+      "danger-dark": {
+        "role": "status",
+        "displayName": "Danger (dark)",
+        "canonical": "#F06060",
+        "tonalRamp": [
+          "#150706",
+          "#441112",
+          "#79171D",
+          "#B0202C",
+          "#D84A4D",
+          "#EC817D",
+          "#F8B6B1",
+          "#FFE9E7"
+        ]
+      },
+      "web-ink": {
+        "role": "neutral",
+        "displayName": "Website Ink (light)",
+        "canonical": "#111213",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252526",
+          "#414244",
+          "#606164",
+          "#818285",
+          "#A4A5A7",
+          "#C8C9CA",
+          "#EEEEEF"
+        ]
+      },
+      "web-ink-dark": {
+        "role": "neutral",
+        "displayName": "Website Ink (dark)",
+        "canonical": "#F5F5F4",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252524",
+          "#424241",
+          "#62615F",
+          "#838280",
+          "#A5A5A3",
+          "#C9C9C8",
+          "#EEEEEE"
+        ]
+      },
+      "web-raised": {
+        "role": "neutral",
+        "displayName": "Website Raised (light)",
+        "canonical": "#EFEDEA",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#262524",
+          "#43423F",
+          "#63615E",
+          "#84827E",
+          "#A6A5A2",
+          "#CAC9C7",
+          "#EFEEEE"
+        ]
+      },
+      "web-line": {
+        "role": "neutral",
+        "displayName": "Website Line (light)",
+        "canonical": "#E3E0DB",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#262523",
+          "#43423F",
+          "#63615C",
+          "#85827D",
+          "#A7A5A1",
+          "#CAC9C7",
+          "#EFEEED"
+        ]
+      },
+      "web-line-dark": {
+        "role": "neutral",
+        "displayName": "Website Line (dark)",
+        "canonical": "#2A2E32",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#242527",
+          "#404245",
+          "#5E6166",
+          "#7F8387",
+          "#A2A5A9",
+          "#C7C9CB",
+          "#EEEEEF"
+        ]
+      },
+      "web-ink-tertiary": {
+        "role": "neutral",
+        "displayName": "Website Ink Tertiary (light)",
+        "canonical": "#64686C",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#242527",
+          "#404245",
+          "#5E6266",
+          "#7F8387",
+          "#A2A5A9",
+          "#C7C9CB",
+          "#EEEEEF"
+        ]
+      },
+      "web-ink-tertiary-dark": {
+        "role": "neutral",
+        "displayName": "Website Ink Tertiary (dark)",
+        "canonical": "#80858A",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#232527",
+          "#3F4246",
+          "#5D6266",
+          "#7E8388",
+          "#A2A5A9",
+          "#C7C9CC",
+          "#EEEEEF"
+        ]
+      },
+      "scrim": {
+        "role": "neutral",
+        "displayName": "Scrim",
+        "canonical": "rgba(0, 0, 0, 0.4)"
+      }
+    },
+    "typographyMeta": {
+      "app-large-title": {
+        "displayName": "Large Title",
+        "purpose": "Top-level screen titles in ScreenHeader (Font.largeTitle bold); one line, min scale 0.7."
+      },
+      "app-section-title": {
+        "displayName": "Section Title",
+        "purpose": "SectionHeader titles (Font.appSectionTitle = title3 semibold)."
+      },
+      "app-card-title": {
+        "displayName": "Card Title",
+        "purpose": "Card headings and primary button labels (Font.headline)."
+      },
+      "app-body": {
+        "displayName": "Body",
+        "purpose": "Running text (Font.body); secondary copy uses subheadline/footnote in Ink Secondary."
+      },
+      "app-label": {
+        "displayName": "Label",
+        "purpose": "Secondary button and selected chip labels (subheadline semibold)."
+      },
+      "app-overline": {
+        "displayName": "Overline",
+        "purpose": "Small labels above card content and stat tiles (caption semibold, uppercased at call sites)."
+      },
+      "app-numeric": {
+        "displayName": "Numeric",
+        "purpose": "Weights, reps, timers, stats via .appNumericFont(size): SF Rounded, monospaced digits, scales with Dynamic Type. Common sizes 15/17/24; rest timer 56 bold."
+      },
+      "web-display": {
+        "displayName": "Web Display",
+        "purpose": "Landing hero h1 (max 12ch) and the closing headline (clamp up to 6rem)."
+      },
+      "web-headline": {
+        "displayName": "Web Headline",
+        "purpose": "Day-section h2s (max 16ch) led by an Ember Text day name."
+      },
+      "web-title": {
+        "displayName": "Web Title",
+        "purpose": "Reading-page h2 with a hairline above; Pro column h3 is 1.375rem."
+      },
+      "web-lede": {
+        "displayName": "Web Lede",
+        "purpose": "Hero lede in ink-2, max 36rem."
+      },
+      "web-body": {
+        "displayName": "Web Body",
+        "purpose": "Base body text."
+      },
+      "web-small": {
+        "displayName": "Web Small",
+        "purpose": "Header nav, hero facts, footer links, tables."
+      },
+      "web-timer": {
+        "displayName": "Web Timer",
+        "purpose": "The hero rest-dial countdown (tabular)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "app-floating-bar",
+        "value": "SwiftUI .shadow(color: appTextPrimary.opacity(0.12), radius: 18, y: -4)",
+        "purpose": "Rest-timer bar floating over the active workout."
+      },
+      {
+        "name": "app-floating-capsule",
+        "value": "SwiftUI .shadow(color: appTextPrimary.opacity(0.12), radius: 12, y: -2)",
+        "purpose": "Rest-finished capsule banner."
+      },
+      {
+        "name": "app-overlay-card",
+        "value": "SwiftUI .shadow(color: .black.opacity(0.18), radius: 24, y: 8)",
+        "purpose": "Guided-tour card over the scrim."
+      },
+      {
+        "name": "web-float-dark",
+        "value": "0 30px 60px -24px rgb(0 0 0 / 0.75), 0 12px 24px -12px rgb(0 0 0 / 0.5)",
+        "purpose": "--shadow (dark): hero phone and rest dial only."
+      },
+      {
+        "name": "web-float-light",
+        "value": "0 30px 60px -28px rgb(40 30 20 / 0.35), 0 10px 20px -12px rgb(40 30 20 / 0.2)",
+        "purpose": "--shadow (light): hero phone and rest dial only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "app-press-spring",
+        "value": "spring(response: 0.25, dampingFraction: 0.7); scale 0.975 primary / 0.98 secondary",
+        "purpose": "Button press feedback."
+      },
+      {
+        "name": "app-ring-ease",
+        "value": "easeOut 0.4s",
+        "purpose": "ProgressRing fill changes."
+      },
+      {
+        "name": "app-overlay-fade",
+        "value": "easeInOut 0.25s, opacity transition",
+        "purpose": "Guided tour appearing over the tab view."
+      },
+      {
+        "name": "web-ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "--ease-out: week-rail background/colour (0.3s), FAQ chevron (0.25s)."
+      },
+      {
+        "name": "web-rest-ring",
+        "value": "90s linear infinite stroke-dashoffset 0 -> 100",
+        "purpose": "The page's one authored motion; started by site.js 1.2s after load; frozen under prefers-reduced-motion."
+      },
+      {
+        "name": "web-device-settle",
+        "value": "scroll-driven (animation-timeline: view(), entry 0%-70%): from translateY(2.5rem) scale(0.97) saturate(0.6)",
+        "purpose": "Progressive entrance for down-page device frames; only with animation-timeline support and no reduced-motion preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "web-narrow",
+        "value": "56rem",
+        "purpose": "Hero, day sections and Pro columns go single-column."
+      },
+      {
+        "name": "web-nav-collapse",
+        "value": "40rem",
+        "purpose": "Header nav links hidden except the language pill."
+      },
+      {
+        "name": "web-small-phone",
+        "value": "30rem",
+        "purpose": "Tighter week rail, smaller paired phones, one-column footer."
+      },
+      {
+        "name": "web-max",
+        "value": "76rem",
+        "purpose": "Content max width (--max)."
+      },
+      {
+        "name": "app-readable-width",
+        "value": "620pt",
+        "purpose": "Max reading column on iPad (Metrics.readableWidth)."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "PrimaryButtonStyle, prominent: the main call to action, full width, 56pt for use mid-set.",
+      "html": "<button class=\"ds-btn-primary\">Complete set</button>",
+      "css": ".ds-btn-primary{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:0 16px;border:0;border-radius:14px;background:#F9531D;color:#FFFFFF;font:600 17px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}.ds-btn-primary:hover{background:#E8511F}.ds-btn-primary:active{transform:scale(.975)}.ds-btn-primary:focus-visible{outline:2px solid #B8350C;outline-offset:3px}"
+    },
+    {
+      "name": "Tinted Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary-tinted",
+      "description": "PrimaryButtonStyle(isProminent: false): accent at 14% behind an Ember Text label, e.g. View summary.",
+      "html": "<button class=\"ds-btn-tinted\">View summary</button>",
+      "css": ".ds-btn-tinted{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:0 16px;border:0;border-radius:14px;background:rgba(249,83,29,.14);color:#B8350C;font:600 17px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;transition:transform .25s}.ds-btn-tinted:hover{background:rgba(249,83,29,.2)}.ds-btn-tinted:active{transform:scale(.975)}.ds-btn-tinted:focus-visible{outline:2px solid #B8350C;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "SecondaryButtonStyle: Warm Fill, Ink label, 44pt.",
+      "html": "<button class=\"ds-btn-secondary\">Train again</button>",
+      "css": ".ds-btn-secondary{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:0 16px;border:0;border-radius:14px;background:#EFEDEA;color:#111213;font:600 15px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;transition:transform .25s}.ds-btn-secondary:hover{background:#E3E0DB}.ds-btn-secondary:active{transform:scale(.98)}.ds-btn-secondary:focus-visible{outline:2px solid #B8350C;outline-offset:3px}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Chip / ToggleChip: capsule filter token; selected uses the tint at 15% with a 50% stroke.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"false\">Barbell</button><button class=\"ds-chip is-on\" aria-pressed=\"true\">Chest</button></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:8px}.ds-chip{padding:8px 12px;border-radius:9999px;border:1px solid transparent;background:#EFEDEA;color:#5C5F63;font:400 15px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer}.ds-chip:hover{background:#E3E0DB}.ds-chip.is-on{background:rgba(249,83,29,.15);border-color:rgba(249,83,29,.5);color:#F9531D;font-weight:600}.ds-chip:focus-visible{outline:2px solid #B8350C;outline-offset:2px}"
+    },
+    {
+      "name": "Card with Stat Tiles",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Card (20pt corners, 0.5pt hairline, 16pt padding) holding an overline and StatTiles with rounded tabular numbers.",
+      "html": "<section class=\"ds-card\"><p class=\"ds-overline\">Session done</p><div class=\"ds-stats\"><div><span class=\"ds-stat-label\">Sets</span><span class=\"ds-stat\">19</span></div><div><span class=\"ds-stat-label\">Time</span><span class=\"ds-stat\">1 h 9 min</span></div><div><span class=\"ds-stat-label\">Volume</span><span class=\"ds-stat\">9,438 kg</span></div></div></section>",
+      "css": ".ds-card{max-width:360px;padding:16px;border-radius:20px;background:#FFFFFF;border:.5px solid rgba(227,224,219,.6);font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#111213}.ds-overline{margin:0 0 12px;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;text-transform:uppercase;color:#5C5F63}.ds-stats{display:flex;gap:12px}.ds-stats>div{flex:1;display:grid;gap:4px}.ds-stat-label{font:600 12px/1.2 -apple-system,sans-serif;color:#5C5F63}.ds-stat{font:600 24px/1.1 ui-rounded,'SF Pro Rounded',-apple-system,sans-serif;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "SearchField: in-content search on Warm Fill, 14pt corners, 44pt tall.",
+      "html": "<label class=\"ds-search\"><svg viewBox=\"0 0 20 20\" width=\"14\" height=\"14\" aria-hidden=\"true\"><circle cx=\"8.5\" cy=\"8.5\" r=\"5.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"m13 13 4.5 4.5\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><input placeholder=\"Search exercises\"></label>",
+      "css": ".ds-search{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:14px;background:#EFEDEA;color:#6E7276;max-width:360px}.ds-search input{flex:1;border:0;background:transparent;font:400 17px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;color:#111213;outline:none}.ds-search input::placeholder{color:#6E7276}.ds-search:focus-within{box-shadow:0 0 0 2px #B8350C}"
+    },
+    {
+      "name": "Week Rail",
+      "kind": "nav",
+      "refersTo": "web-week-day",
+      "description": "Website signature: sticky seven-day rail; the current day becomes a solid orange cell.",
+      "html": "<nav class=\"ds-week\"><a href=\"#\">Mon<span>Plan</span></a><a href=\"#\">Tue<span>Train</span></a><a href=\"#\" aria-current=\"true\">Wed<span>Learn</span></a><a href=\"#\">Thu<span>Eat</span></a></nav>",
+      "css": ".ds-week{display:grid;grid-template-columns:repeat(4,minmax(4.5rem,1fr));background:var(--ground,#08090A);border-block:1px solid var(--line,#2A2D31);font-family:-apple-system,BlinkMacSystemFont,sans-serif}.ds-week a{display:grid;gap:.1rem;align-content:center;height:4.25rem;padding-inline:.85rem;border-inline-start:1px solid var(--line,#2A2D31);color:var(--ink,#F7F6F4);font-weight:800;font-size:1.125rem;letter-spacing:-.02em;text-decoration:none;transition:background-color .3s cubic-bezier(.16,1,.3,1),color .3s cubic-bezier(.16,1,.3,1)}.ds-week a span{font-weight:400;font-size:.8125rem;letter-spacing:0;color:var(--ink-2,#A1A5AA)}.ds-week a:hover{background:var(--surface,#131517)}.ds-week a[aria-current=true]{background:var(--accent,#F9531D);color:var(--on-accent,#08090A)}.ds-week a[aria-current=true] span{color:var(--on-accent,#08090A)}.ds-week a:focus-visible{outline:2px solid var(--accent-ink,#FF6A3D);outline-offset:-3px}"
+    },
+    {
+      "name": "App Store Coming Soon",
+      "kind": "button",
+      "refersTo": "web-appstore-soon",
+      "description": "Website primary action until an App Store ID exists: graphite pill-rect with an orange clock glyph.",
+      "html": "<span class=\"ds-appstore\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm.9 8.4V5.5H9.1v5.6l3.6 2.2.9-1.5-2.7-1.4Z\"/></svg>Coming soon to the App Store</span>",
+      "css": ".ds-appstore{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.4rem;border-radius:.75rem;border:1px solid var(--line,#2A2D31);background:var(--surface,#131517);color:var(--ink,#F7F6F4);font:650 1.0625rem/1.2 -apple-system,BlinkMacSystemFont,sans-serif}.ds-appstore svg{width:1.1rem;fill:var(--accent,#F9531D)}"
+    },
+    {
+      "name": "Pro Band",
+      "kind": "custom",
+      "refersTo": "web-pro-band",
+      "description": "Website: the Pro section as a full-bleed orange field with iron-black type and ruled column heads.",
+      "html": "<section class=\"ds-pro\"><h2>Free to train. Pro to go deeper.</h2><h3>Forge Pro</h3><p>Strength trends, weekly volume per muscle and adherence.</p></section>",
+      "css": ".ds-pro{background:var(--accent,#F9531D);color:var(--on-accent,#08090A);padding:3rem 2rem;font-family:-apple-system,BlinkMacSystemFont,sans-serif}.ds-pro h2{margin:0;font-size:2.25rem;font-weight:800;line-height:1.05;letter-spacing:-.03em;max-width:14ch}.ds-pro h3{margin:2rem 0 0;font-size:1.375rem;font-weight:800;letter-spacing:-.02em;padding-bottom:.9rem;border-bottom:2px solid var(--on-accent,#08090A)}.ds-pro p{margin:1rem 0 0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Gym-Floor Instrument",
+    "overview": "Forge looks like a well-made training instrument: a near-neutral body, one hot orange that means \"act here\", big steady numbers you can read between sets, and nothing decorative in the way. The app is native SwiftUI first: system tab bar (a sidebar on iPad), SF type through Dynamic Type, SF Symbols, system sheets and lists. Brand lives in the layer iOS leaves open: the accent tint, the warm neutrals, the rounded tabular digits and the generous gym-sized controls.\n\nDensity is moderate and glanceable. Screens are stacks of single-level cards on a warm chalk (light) or iron-black (dark) ground; grouping inside a card uses a tinted inset, never a second card. Light and dark are both deliberate, and every colour has an Increase Contrast path where it matters.\n\nThe website borrows the app's world for a Persuade surface: iron-black ground by default, heavy tightly tracked system type, real device screenshots in hairline frames, and orange owning whole fields (today's day on the week rail, the Pro band). It has no gradients, no glass and no web fonts, and works without JavaScript. PRODUCT.md binds this: \"Native, not web-like; no AI-style gradients; no dark patterns in the paywall.\"",
+    "keyCharacteristics": [
+      "One warm red-orange accent on warm neutrals; green and blue are reserved for nutrition and recovery.",
+      "Separate fill and text values of the accent, so orange text stays legible.",
+      "System typography only; numbers in a rounded, tabular face that scales with Dynamic Type.",
+      "Flat, hairline-bordered surfaces; shadows only on things that float.",
+      "56pt controls for anything touched mid-set."
+    ],
+    "rules": [
+      {
+        "name": "The Fill-or-Ink Rule",
+        "body": "Orange as a fill uses `appAccent` / `--accent`. Orange as text, links or tint uses `appAccentText` / `--accent-ink`. Never set body-size text in the fill orange on a light surface (#F9531D on #F7F6F4 is 3.1:1).",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Areas Rule",
+        "body": "Orange is training and action, green is nutrition, blue is recovery and explanation. Don't borrow an area colour for decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paired Colour Rule",
+        "body": "Every app colour is a light/dark pair declared in Theme.swift. Call sites use the semantic name, never a raw hex or `Color.white`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Steady Digits Rule",
+        "body": "Any number that changes while you watch (sets, reps, kg, timers) uses tabular figures, so the layout never twitches. In the app that means the rounded numeric face, scaled with Dynamic Type.",
+        "section": "typography"
+      },
+      {
+        "name": "The System Face Rule",
+        "body": "No custom or web fonts, in the app or on the site. Hierarchy comes from weight, size and tracking.",
+        "section": "typography"
+      },
+      {
+        "name": "The Gym Thumb Rule",
+        "body": "Anything used mid-set (primary buttons, rest-timer adjusters) is at least 56pt tall (`gymTapTarget`). Everything else tappable is at least 44pt (`minimumTapTarget`).",
+        "section": "layout"
+      },
+      {
+        "name": "The Only-Floaters Rule",
+        "body": "Shadows only on elements that float over other content. Cards and device frames lower down the page stay flat: \"Only the hero phone floats\" (site.css).",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do take every colour from Theme.swift by semantic name (`appAccent`, `appAccentText`, `appOnAccent`, `appSurface`…), and add new colours there as light/dark pairs, with Increase Contrast variants for text and separators.",
+      "Do use `appAccentText` / `--accent-ink` for orange text, links and tints, and `appAccent` / `--accent` only for fills, icons and charts.",
+      "Do keep mid-set controls at least 56pt (`Metrics.gymTapTarget`) and every other tappable at least 44pt.",
+      "Do set numbers with `.appNumericFont(_:)` so they stay tabular and follow Dynamic Type.",
+      "Do group content inside a card with `InsetGroup`. One level of card only.",
+      "Do use system controls, SF Symbols, sheets and grouped lists. Brand goes through tint, type and colour.",
+      "Do honour Reduce Motion and `prefers-reduced-motion`. On the web every animation is inside a `no-preference` query, and the rest dial freezes.",
+      "Do show real UI-test screenshots in hairline device frames on the website."
+    ],
+    "donts": [
+      "Don't use gradients or glassmorphism. The site brief and PRODUCT.md both rule them out.",
+      "Don't ship web-shaped or reinvented controls in the app. PRODUCT.md: \"Native, not web-like\".",
+      "Don't nest cards, or add shadows to resting cards and down-page device frames.",
+      "Don't hard-code `Color.white` or hex values at call sites; use `appOnAccent` and the semantic palette.",
+      "Don't use green or blue for training actions, or orange for nutrition or recovery.",
+      "Don't add web fonts, a framework or trackers to the website, or anything that needs JavaScript to read or navigate.",
+      "Don't use countdowns, pre-ticked options or invented numbers as visual devices. The only timer is the real rest timer."
+    ]
+  }
+}

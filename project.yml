@@ -8,6 +8,22 @@ options:
   generateEmptyDirectories: false
   xcodeVersion: "2600"
 
+# Service keys and per-build switches. Config/Forge.xcconfig is committed with every key empty and
+# includes the git-ignored Config/Secrets.xcconfig when it exists. See docs/LAUNCH.md.
+configFiles:
+  Debug: Config/Forge.xcconfig
+  Release: Config/Forge.xcconfig
+
+# Opt-in analytics and crash reporting (see GymApp/Core/Telemetry). Pinned to exact versions;
+# Package.resolved is committed. Nothing starts without the user's consent and a configured key.
+packages:
+  PostHog:
+    url: https://github.com/PostHog/posthog-ios
+    exactVersion: 4.5.1
+  Sentry:
+    url: https://github.com/getsentry/sentry-cocoa
+    exactVersion: 9.36.1
+
 settings:
   base:
     # One version for the app and its widget extension: App Store Connect rejects a build whose
@@ -75,6 +91,10 @@ targets:
     dependencies:
       - target: GymAppWidgets
         embed: true
+      - package: PostHog
+        product: PostHog
+      - package: Sentry
+        product: Sentry
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.alejandronewport.forge
@@ -116,6 +136,10 @@ targets:
           - LogWaterIntent
           - OpenTodayWorkoutIntent
         ITSAppUsesNonExemptEncryption: false
+        # Empty unless Config/Secrets.xcconfig provides them; empty means the service stays off.
+        ForgePostHogKey: "$(FORGE_POSTHOG_KEY)"
+        ForgePostHogHost: "$(FORGE_POSTHOG_HOST)"
+        ForgeSentryDSN: "$(FORGE_SENTRY_DSN)"
         CFBundleURLTypes:
           - CFBundleURLName: com.alejandronewport.forge.deeplink
             CFBundleTypeRole: Editor
@@ -165,6 +189,9 @@ targets:
     platform: iOS
     sources:
       - path: GymAppTests
+      # SKTestSession loads the local StoreKit configuration from the test bundle.
+      - path: StoreKit/Forge.storekit
+        buildPhase: resources
     dependencies:
       - target: GymApp
     settings:
@@ -195,6 +222,8 @@ schemes:
         GymAppWidgets: all
     run:
       config: Debug
+      # Local StoreKit testing: products, prices and trials come from this file in the Simulator.
+      storeKitConfiguration: StoreKit/Forge.storekit
     test:
       config: Debug
       gatherCoverageData: true

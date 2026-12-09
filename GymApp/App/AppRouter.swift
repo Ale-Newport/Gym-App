@@ -56,6 +56,12 @@ final class AppRouter {
     var isShowingTour = false
     var isPresentingWaterEntry = false
     var pendingMealSlot: MealSlot?
+    /// Set to show the Forge Pro paywall over the tab bar, from wherever a Pro feature was tapped.
+    var paywall: PaywallSource?
+
+    func presentPaywall(_ source: PaywallSource) {
+        paywall = source
+    }
 
     func handle(_ link: AppDeepLink) {
         switch link {

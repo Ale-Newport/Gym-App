@@ -574,9 +574,11 @@ final class DataSettingsViewModel {
         do {
             let url = try DataExportService(context: context).export(format)
             exportedFile = ExportedFile(url: url)
+            Analytics.track(.featureUsed(.dataExported))
             Haptics.success()
         } catch {
             AppLog.export.error("Export failed: \(String(describing: error), privacy: .public)")
+            Diagnostics.capture(error, area: .export)
             errorMessage = L("export.failed")
             Haptics.error()
         }
@@ -635,6 +637,7 @@ final class DataSettingsViewModel {
             Haptics.success()
         } catch {
             AppLog.persistence.error("Restore failed: \(String(describing: error), privacy: .public)")
+            Diagnostics.capture(error, area: .persistence)
             errorMessage = SettingsViewModel.message(for: error)
             Haptics.error()
         }

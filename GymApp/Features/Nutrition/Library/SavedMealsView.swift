@@ -192,7 +192,7 @@ struct SavedMealsView: View {
             } label: {
                 Label(L("nutritionLibrary.meals.log"), systemImage: "plus.circle.fill")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color.appOnAccent)
+                    .foregroundStyle(Color.appOnNutrition)
                     .frame(maxWidth: .infinity)
                     .frame(minHeight: Metrics.minimumTapTarget)
                     .background(

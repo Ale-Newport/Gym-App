@@ -77,7 +77,7 @@ struct PrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.headline)
-            .foregroundStyle(isProminent ? Color.appOnAccent : tint)
+            .foregroundStyle(isProminent ? Color.on(tint) : (tint == .appAccent ? Color.appAccentText : tint))
             .frame(maxWidth: .infinity)
             .frame(minHeight: Metrics.gymTapTarget)
             .background(
@@ -127,7 +127,7 @@ struct Chip: View {
         }
         .padding(.horizontal, Metrics.spacing12)
         .padding(.vertical, Metrics.spacing8)
-        .foregroundStyle(isSelected ? tint : Color.appTextSecondary)
+        .foregroundStyle(isSelected ? (tint == .appAccent ? Color.appAccentText : tint) : Color.appTextSecondary)
         .background(
             Capsule().fill(isSelected ? tint.opacity(0.15) : Color.appFill)
         )

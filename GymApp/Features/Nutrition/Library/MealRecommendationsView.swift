@@ -297,7 +297,7 @@ struct MealRecommendationsView: View {
             } label: {
                 Text(L("nutritionLibrary.targets.title"))
                     .font(.headline)
-                    .foregroundStyle(Color.appOnAccent)
+                    .foregroundStyle(Color.appOnNutrition)
                     .frame(maxWidth: .infinity)
                     .frame(minHeight: Metrics.gymTapTarget)
                     .background(

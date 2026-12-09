@@ -22,10 +22,11 @@ struct GymAppApp: App {
         WindowGroup {
             RootView()
                 .environment(environment)
+                .environment(environment.subscriptionStore)
                 .environment(router)
                 .environment(LocalizationManager.shared)
                 .environment(\.appEnvironment, environment)
-                .tint(Color.appAccent)
+                .tint(Color.appAccentText)
         }
         .modelContainer(modelContainer)
     }

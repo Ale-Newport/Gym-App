@@ -29,6 +29,11 @@ import SwiftData
             ProcessInfo.processInfo.arguments.contains("-uiTestDisableAnimations")
         }
 
+        /// True when the tests want Forge Pro unlocked (`-uiTestPro`), without a StoreKit purchase.
+        nonisolated static var runsAsSubscriber: Bool {
+            ProcessInfo.processInfo.arguments.contains("-uiTestPro")
+        }
+
         private static var requestedScenario: PreviewSupport.Scenario? {
             let arguments = ProcessInfo.processInfo.arguments
             guard let index = arguments.firstIndex(of: "-uiTestScenario"),
@@ -47,6 +52,13 @@ import SwiftData
             return AppTab(rawValue: arguments[arguments.index(after: index)])
         }
 
+        /// True when the tests want the Workout tab opened on the programme overview
+        /// (`-uiTestOpenProgram`), which is otherwise reached through a button that depends on
+        /// whether today happens to be a rest day.
+        static var opensProgram: Bool {
+            ProcessInfo.processInfo.arguments.contains("-uiTestOpenProgram")
+        }
+
         /// Applies the launch arguments. Called once from `RootView` before anything else loads.
         static func prepareIfNeeded(context: ModelContext) {
             guard isRunningUITests else { return }
@@ -63,6 +75,7 @@ import SwiftData
                 WorkoutLiveActivityService.endAllActivities()
                 // The guide is owed after onboarding, and an earlier run may have left it pending.
                 GuidedTourStore.clearPending()
+                OnboardingResume.clear()
             }
 
             guard let scenario = requestedScenario else { return }

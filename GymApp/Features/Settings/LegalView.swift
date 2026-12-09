@@ -184,9 +184,9 @@ struct LegalView: View {
 
     private static let privacyKeys = [
         "settings.legal.privacy.local",
-        "settings.legal.privacy.noAnalytics",
-        "settings.legal.privacy.noAccount",
-        "settings.legal.privacy.network",
+        "settings.legal.privacy.account",
+        "settings.legal.privacy.telemetry",
+        "settings.legal.privacy.connections",
         "settings.legal.privacy.optIn",
         "settings.legal.privacy.yourData",
     ]
@@ -195,9 +195,18 @@ struct LegalView: View {
 
     private var softwareSection: some View {
         Section {
-            paragraph(L("settings.legal.software.apple"))
+            paragraph(L("settings.legal.software.thirdParty"))
                 .padding(.vertical, Metrics.spacing4)
                 .textSelection(.enabled)
+            // The notices ship inside the app (MIT requires them to travel with the binary) and read offline.
+            NavigationLink {
+                LegalDocumentView(document: .thirdPartyNotices)
+            } label: {
+                Text(L("settings.legal.software.licences"))
+                    .frame(minHeight: Metrics.minimumTapTarget)
+            }
+            Link(L("legal.terms"), destination: AppConfig.termsURL)
+            Link(L("legal.privacyPolicy"), destination: AppConfig.privacyURL)
         } header: {
             Text(L("settings.legal.section.software"))
         }
@@ -295,6 +304,7 @@ private struct ExternalLinkRow: View {
 enum LegalDocument: String, Identifiable, CaseIterable, Sendable {
     case exerciseDatasetLicence
     case exerciseMediaNotice
+    case thirdPartyNotices
 
     var id: String { rawValue }
 
@@ -302,6 +312,7 @@ enum LegalDocument: String, Identifiable, CaseIterable, Sendable {
         switch self {
         case .exerciseDatasetLicence: "EXERCISE_DATASET_LICENSE.txt"
         case .exerciseMediaNotice: "EXERCISE_MEDIA_NOTICE.md"
+        case .thirdPartyNotices: "THIRD_PARTY_NOTICES.txt"
         }
     }
 
@@ -309,6 +320,7 @@ enum LegalDocument: String, Identifiable, CaseIterable, Sendable {
         switch self {
         case .exerciseDatasetLicence: "settings.legal.document.licenceTitle"
         case .exerciseMediaNotice: "settings.legal.document.mediaTitle"
+        case .thirdPartyNotices: "settings.legal.software.licences"
         }
     }
 }

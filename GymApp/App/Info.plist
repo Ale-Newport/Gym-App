@@ -46,6 +46,12 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>ForgePostHogHost</key>
+	<string>$(FORGE_POSTHOG_HOST)</string>
+	<key>ForgePostHogKey</key>
+	<string>$(FORGE_POSTHOG_KEY)</string>
+	<key>ForgeSentryDSN</key>
+	<string>$(FORGE_SENTRY_DSN)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSCameraUsageDescription</key>

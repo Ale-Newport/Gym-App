@@ -68,7 +68,7 @@ struct ProgramSettingsView: View {
         .scrollContentBackground(.hidden)
         .background(Color.appBackground)
         .environment(\.defaultMinListRowHeight, Metrics.minimumTapTarget)
-        .tint(Color.appAccent)
+        .tint(Color.appAccentText)
     }
 
     // MARK: - Schedule

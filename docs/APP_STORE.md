@@ -73,14 +73,21 @@ After each session Forge decides, exercise by exercise, whether to add weight, a
 SWAP ANY EXERCISE
 Machine taken? Only dumbbells? Want something easier? Ask for an alternative and Forge ranks the fairest swaps by muscle, movement and equipment.
 
-NUTRITION THAT FOLLOWS YOUR WEIGHT
-Calorie and macro targets come from your profile and goal. A weekly weight trend proposes adjustments, which you accept or decline. Log food from a built-in database that works offline, scan a barcode, or add your own foods, meals and recipes.
+NUTRITION THAT FITS THE PLAN
+Calorie and macro targets come from your profile and goal. Log food from a built-in database that works offline, scan a barcode, or add your own foods, meals and recipes.
 
 YOU STAY IN CHARGE
-Override any recommendation, lock any exercise, or build a program from scratch. Track progress with charts, personal records and achievements, and keep your next workout and today's macros on a widget.
+Override any recommendation, lock any exercise, or build a program from scratch. Track history, personal records and body weight, and keep your next workout and today's macros on a widget.
+
+FORGE PRO (OPTIONAL)
+Everything above is free. Forge Pro adds strength trends, weekly volume per muscle, adherence and nutrition progress; a library of programmes with templates, cloning and versions; and a nutrition coach that adjusts calories from your weight trend and suggests meals that fit your day. Monthly or yearly subscription; any free trial is shown before you confirm.
 
 PRIVATE BY DESIGN
-No account, no ads, no tracking. Your data stays on your device. Apple Health is optional, and you can export or back up everything at any time.
+No account, no ads, no tracking. Your data stays on your device. Anonymous usage statistics and crash reports are off unless you turn them on. Apple Health is optional, and you can export or back up everything at any time.
+
+Payment is charged to your Apple Account at confirmation. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel them in your Apple Account settings.
+Terms of Use: https://ale-newport.github.io/Gym-App/terms/
+Privacy Policy: https://ale-newport.github.io/Gym-App/privacy/
 
 Forge gives fitness and nutrition estimates for healthy adults. It is not medical advice.
 ```
@@ -102,14 +109,21 @@ Tras cada sesión, Forge decide ejercicio a ejercicio si subir peso, sumar repet
 CAMBIA CUALQUIER EJERCICIO
 ¿La máquina está ocupada? ¿Solo tienes mancuernas? ¿Quieres algo más fácil? Pide una alternativa y Forge ordena los cambios más justos por músculo, movimiento y material.
 
-UNA NUTRICIÓN QUE SIGUE A TU PESO
-Los objetivos de calorías y macros salen de tu perfil y tu meta. La tendencia semanal de tu peso propone ajustes que tú aceptas o rechazas. Registra comida desde una base de datos integrada que funciona sin conexión, escanea un código de barras o añade tus propios alimentos, comidas y recetas.
+UNA NUTRICIÓN A LA MEDIDA DEL PLAN
+Los objetivos de calorías y macros salen de tu perfil y tu meta. Registra comida desde una base de datos integrada que funciona sin conexión, escanea un código de barras o añade tus propios alimentos, comidas y recetas.
 
 TÚ TIENES EL CONTROL
-Cambia cualquier recomendación, bloquea cualquier ejercicio o crea un programa desde cero. Sigue tu progreso con gráficas, récords personales y logros, y ten tu próximo entreno y los macros del día en un widget.
+Cambia cualquier recomendación, bloquea cualquier ejercicio o crea un programa desde cero. Sigue tu historial, tus récords personales y tu peso, y ten tu próximo entreno y los macros del día en un widget.
+
+FORGE PRO (OPCIONAL)
+Todo lo anterior es gratis. Forge Pro añade tendencias de fuerza, volumen semanal por músculo, adherencia y progreso de nutrición; una biblioteca de programas con plantillas, duplicados y versiones; y un coach de nutrición que ajusta las calorías según la tendencia de tu peso y te sugiere comidas que encajan en tu día. Suscripción mensual o anual; cualquier prueba gratuita se muestra antes de confirmar.
 
 PRIVADA DE SERIE
-Sin cuenta, sin anuncios, sin rastreo. Tus datos se quedan en tu dispositivo. Salud de Apple es opcional, y puedes exportar o hacer copia de todo cuando quieras.
+Sin cuenta, sin anuncios, sin rastreo. Tus datos se quedan en tu dispositivo. Las estadísticas de uso anónimas y los informes de fallos están desactivados salvo que los actives. Salud de Apple es opcional, y puedes exportar o hacer copia de todo cuando quieras.
+
+El pago se carga en tu cuenta de Apple al confirmar. Las suscripciones se renuevan automáticamente salvo que se cancelen al menos 24 horas antes del final del periodo actual; gestiónalas o cancélalas en los ajustes de tu cuenta de Apple.
+Condiciones de uso: https://ale-newport.github.io/Gym-App/es/terms/
+Política de privacidad: https://ale-newport.github.io/Gym-App/es/privacy/
 
 Forge ofrece estimaciones de forma física y nutrición para adultos sanos. No es consejo médico.
 ```
@@ -118,9 +132,12 @@ Forge ofrece estimaciones de forma física y nutrición para adultos sanos. No e
 
 | Field | Value |
 |---|---|
-| Support URL | `https://ale-newport.github.io/Gym-App/` — the page is `docs/index.html`, served by GitHub Pages from the `/docs` folder of `main`. |
-| Privacy Policy URL | `https://ale-newport.github.io/Gym-App/privacy.html` — `docs/privacy.html`, generated from `docs/PRIVACY.md`; regenerate it when that file changes. |
-| Marketing URL | Optional |
+| Support URL | `https://ale-newport.github.io/Gym-App/support/` (ES: `/es/support/`) |
+| Privacy Policy URL | `https://ale-newport.github.io/Gym-App/privacy/` (ES: `/es/privacy/`) |
+| Marketing URL | `https://ale-newport.github.io/Gym-App/` |
+| Terms of Use (EULA) | Use Apple's standard EULA in App Store Connect and keep the Terms of Use link in the description (above), as App Review requires for auto-renewable subscriptions. Page: `https://ale-newport.github.io/Gym-App/terms/` |
+
+All pages are built from `site/` and deployed by `.github/workflows/pages.yml` (see [WEBSITE.md](WEBSITE.md)).
 
 ### Screenshots
 
@@ -136,13 +153,21 @@ food log, Progress, Settings. Languages: `en es it tr ru zh-Hans hi pl ko fr`.
 
 ## 4. App Privacy
 
-Answer **Data Not Collected**.
+The questionnaire must declare data that **can** be collected, even though both services are opt-in.
+Mirror `GymApp/App/PrivacyInfo.xcprivacy`:
 
-Nothing leaves the device except, when the user searches for a packaged product or scans a barcode,
-the search term or barcode itself, sent to Open Food Facts to answer that request. It carries no
-identifier, is not linked to the user and is not kept by the developer, which is the case Apple
-excludes from "collection". `GymApp/App/PrivacyInfo.xcprivacy` declares no tracking, no tracking
-domains and no collected data types. Details: `docs/PRIVACY.md`.
+| Data type | Collected | Linked to the user | Used for tracking | Purposes |
+|---|---|---|---|---|
+| Usage Data › Product Interaction | Yes (only with *Share usage statistics* on) | No | No | Analytics |
+| Identifiers › Device ID (random analytics install ID, not IDFA/IDFV) | Yes (same switch) | No | No | Analytics |
+| Diagnostics › Crash Data | Yes (only with *Send crash reports* on) | No | No | App Functionality |
+| Diagnostics › Performance Data | Yes (same switch) | No | No | App Functionality |
+| Diagnostics › Other Diagnostic Data | Yes (same switch) | No | No | App Functionality |
+
+Everything else: not collected. Health & Fitness, body measurements and food logs stay on device;
+Open Food Facts lookups carry only the search term or barcode and no identifier; purchases are
+Apple's. Details: [PRIVACY.md](PRIVACY.md) and [ANALYTICS.md](ANALYTICS.md). If a build ships
+without telemetry keys, the honest answer becomes **Data Not Collected**.
 
 ## 5. Age rating
 
@@ -155,7 +180,7 @@ diagnosis or treatment. Expected rating: **4+**.
 
 | Field | Value |
 |---|---|
-| Sign-in required | No |
+| Sign-in required | No — there is no account of any kind |
 | Contact | Your name, phone and email |
 
 **Notes for the reviewer:**
@@ -168,36 +193,53 @@ Forge needs no account and works fully offline. On first launch a five-screen se
 - Notifications are local. The setup asks on the app's own screen first and only shows the iOS permission prompt if the user turns a reminder on; "Not now" never asks. Nothing is scheduled without both yes answers.
 - Calorie, macro and training figures are estimates for healthy adults, not medical advice; the app says so next to its energy targets and in Settings → Legal.
 - Exercise illustrations are original 3D renders made for this app.
+- Forge Pro (auto-renewable, monthly and yearly, one subscription group) unlocks Progress → Strength/Volume/Adherence/Nutrition, Program → versions/templates/clone, and Nutrition → meal suggestions and target proposals. The paywall opens from any locked item or Settings → Forge Pro → See plans; it has Restore purchases, Terms of Use and Privacy Policy links and a close button. Purchases are verified on device with StoreKit 2; no server or account is involved. Settings → Forge Pro also offers manage/cancel, refund request and offer-code redemption through Apple's sheets.
+- Usage statistics (PostHog) and crash reports (Sentry) are opt-in, off by default, and never include health, body, food or training data.
 ```
 
-## 7. Steps to publish
+## 7. In-app purchases
 
-Everything below needs your Apple account or a public web page, so it is yours to do.
+| Field | Yearly | Monthly |
+|---|---|---|
+| Type | Auto-renewable subscription | Auto-renewable subscription |
+| Product ID | `com.alejandronewport.forge.pro.yearly` | `com.alejandronewport.forge.pro.monthly` |
+| Subscription group | *Forge Pro* (both in the same group; yearly ranked above monthly) | |
+| Duration | 1 year | 1 month |
+| Price | **Owner's decision — not set** | **Owner's decision — not set** |
+| Introductory offer | Free trial (length is the owner's decision; the local config uses 1 week) | None |
+| Display name (EN / ES) | Forge Pro Yearly / Forge Pro anual | Forge Pro Monthly / Forge Pro mensual |
+| Description (EN) | Insights, programme library and nutrition coach, billed yearly. | Insights, programme library and nutrition coach, billed monthly. |
+| Review screenshot | The paywall (`PaywallView`) on iPhone | same |
 
-1. **The two web pages are live.** GitHub Pages deploys `main` → `/docs`, so
-   <https://ale-newport.github.io/Gym-App/> and <https://ale-newport.github.io/Gym-App/privacy.html>
-   update on every push to `main`. If you want an email on the support page, add it to the Contact
-   block of `docs/index.html`.
-2. **Create the app record.** [App Store Connect](https://appstoreconnect.apple.com) → My Apps → +
-   → New App. Platform iOS, languages English (primary) and Spanish, name *Forge: Workout &
-   Nutrition*, bundle ID `com.alejandronewport.forge`, SKU `forge-ios-1`.
-3. **Archive.** Xcode → open `GymApp.xcodeproj` → scheme *GymApp*, destination *Any iOS Device
-   (arm64)* → Product → Archive. (`Tools/regen.sh` first if you changed files.)
-4. **Upload.** Organizer → select the archive → Distribute App → App Store Connect → Upload →
-   keep the defaults (automatic signing, upload symbols). Wait for the "processing" email.
-5. **Fill the listing** from sections 2–6: subtitle, promotional text, description, keywords, URLs,
-   category, age rating, App Privacy (*Data Not Collected*), review notes.
-6. **Screenshots.** Upload from `Screenshots/` (section 3). They are generated, not drawn: rerun
-   `Tools/screenshots.sh --all-languages` after any visual change.
-7. **Select the build** under the version, answer export compliance (already declared: no
-   non-exempt encryption), and press **Add for Review → Submit**.
+The product IDs are fixed in `GymApp/Core/Store/AppConfig.swift`; prices and trials come from App
+Store Connect at runtime and are never hard-coded. `StoreKit/Forge.storekit` holds **test prices
+only** for local runs. Enable **App Store Server Notifications** only if a server is ever added;
+Forge has none. See [SUBSCRIPTIONS.md](SUBSCRIPTIONS.md).
 
-Before step 4, on a real iPhone (the Simulator cannot do these):
+## 8. Steps to publish
+
+Everything below needs your Apple account, money or a public decision, so it is yours to do.
+The complete, ordered checklist — including TestFlight — is [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+
+1. **Website.** Switch Settings → Pages → Source to *GitHub Actions* so `pages.yml` deploys `site/`.
+2. **Create the app record** in [App Store Connect](https://appstoreconnect.apple.com): iOS, English
+   (primary) and Spanish, name *Forge: Workout & Nutrition*, bundle ID `com.alejandronewport.forge`,
+   SKU `forge-ios-1`.
+3. **Create the subscription group and products** (section 7), set prices and the trial, and
+   accept the Paid Applications agreement (banking and tax) — required before subscriptions work
+   even in TestFlight.
+4. **Archive and upload** (section 1), then test in TestFlight with a Sandbox account.
+5. **Fill the listing** from sections 2–7 and upload screenshots from `Screenshots/`.
+6. **Submit for review** with the first subscription attached to the version — only when you decide
+   to publish.
+
+Before uploading, on a real iPhone (the Simulator cannot do these):
 
 - [ ] Finish setup, tap *Turn on reminders* and accept; check Settings → Notifications shows it on.
 - [ ] Finish setup on a second install with *Not now*; check iOS never showed a permission prompt.
 - [ ] Start a workout, complete a set with the app in the background, and let the rest timer end.
 - [ ] Scan a real barcode; grant and then deny Health.
+- [ ] Buy, cancel, and restore Forge Pro with a Sandbox account; check Pro locks again on expiry.
 
 For every later build, raise `CURRENT_PROJECT_VERSION` in `project.yml`, run `Tools/regen.sh`, and
 archive again.

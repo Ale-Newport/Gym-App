@@ -56,6 +56,20 @@ struct ExerciseFilterState: Hashable, Sendable {
 
     var isActive: Bool { activeCount > 0 }
 
+    /// Which kinds of filter are on ("muscle", "equipment"…), without their values. For analytics.
+    var activeKinds: Set<String> {
+        var kinds: Set<String> = []
+        if !bodyParts.isEmpty { kinds.insert("body_part") }
+        if !muscleGroups.isEmpty { kinds.insert("muscle") }
+        if !equipment.isEmpty { kinds.insert("equipment") }
+        if !difficulties.isEmpty { kinds.insert("difficulty") }
+        if mechanic != nil { kinds.insert("mechanic") }
+        if bodyweightOnly { kinds.insert("bodyweight") }
+        if favoritesOnly { kinds.insert("favorites") }
+        if recentlyPerformedOnly { kinds.insert("recent") }
+        return kinds
+    }
+
     mutating func clear() { self = ExerciseFilterState() }
 }
 

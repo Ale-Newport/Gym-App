@@ -38,7 +38,7 @@ struct BodyWeightEntrySheet: View {
                         displayedComponents: [.date, .hourAndMinute]
                     )
                     .datePickerStyle(.compact)
-                    .tint(Color.appAccent)
+                    .tint(Color.appAccentText)
 
                     VStack(alignment: .leading, spacing: Metrics.spacing6) {
                         Text(L("progress.weight.note"))

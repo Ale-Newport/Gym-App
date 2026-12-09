@@ -81,7 +81,7 @@ struct NotificationSettingsView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            .tint(Color.appAccent)
+            .tint(Color.appAccentText)
             .disabled(notifications.isRequesting || notifications.status == .denied)
             .frame(minHeight: Metrics.minimumTapTarget)
 
@@ -116,7 +116,7 @@ struct NotificationSettingsView: View {
             Toggle(isOn: model.settingsBinding(\.trainingReminderEnabled, default: false)) {
                 Text(L("settings.notifications.training")).fixedSize(horizontal: false, vertical: true)
             }
-            .tint(Color.appAccent)
+            .tint(Color.appAccentText)
             .frame(minHeight: Metrics.minimumTapTarget)
 
             if model.settings?.trainingReminderEnabled ?? false {
@@ -178,7 +178,7 @@ struct NotificationSettingsView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            .tint(Color.appAccent)
+            .tint(Color.appAccentText)
             .frame(minHeight: Metrics.minimumTapTarget)
         } header: {
             Text(L("settings.notifications.section.restTimer"))
@@ -194,7 +194,7 @@ struct NotificationSettingsView: View {
             Toggle(isOn: model.settingsBinding(\.weightReminderEnabled, default: false)) {
                 Text(L("settings.notifications.weight")).fixedSize(horizontal: false, vertical: true)
             }
-            .tint(Color.appAccent)
+            .tint(Color.appAccentText)
             .frame(minHeight: Metrics.minimumTapTarget)
 
             if model.settings?.weightReminderEnabled ?? false {
@@ -206,7 +206,7 @@ struct NotificationSettingsView: View {
                     Text(L("settings.notifications.weightTime")).fixedSize(horizontal: false, vertical: true)
                 }
                 .pickerStyle(.menu)
-                .tint(Color.appAccent)
+                .tint(Color.appAccentText)
                 .frame(minHeight: Metrics.minimumTapTarget)
                 SettingsFootnote(text: L("settings.notifications.weightFooter"))
             }

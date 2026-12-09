@@ -15,4 +15,6 @@ enum AppLog {
     static let health = Logger(subsystem: subsystem, category: "health")
     static let notifications = Logger(subsystem: subsystem, category: "notifications")
     static let export = Logger(subsystem: subsystem, category: "export")
+    static let store = Logger(subsystem: subsystem, category: "store")
+    static let telemetry = Logger(subsystem: subsystem, category: "telemetry")
 }

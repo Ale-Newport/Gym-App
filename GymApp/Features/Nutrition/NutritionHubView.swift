@@ -257,7 +257,9 @@ struct NutritionHubView: View {
 
     private func suggestionsLink(_ model: NutritionDayViewModel) -> some View {
         NavigationLink {
-            MealRecommendationsView(slot: model.slotForNow, dayKey: model.dayKey)
+            ProGate(source: .nutritionCoach) {
+                MealRecommendationsView(slot: model.slotForNow, dayKey: model.dayKey)
+            }
         } label: {
             Card {
                 HStack(spacing: Metrics.spacing12) {
@@ -402,7 +404,7 @@ struct NutritionHubView: View {
             let isError = model.actionError != nil
             Text(message)
                 .font(.subheadline)
-                .foregroundStyle(Color.appOnAccent)
+                .foregroundStyle(Color.on(isError ? .appDanger : .appNutrition))
                 .padding(.horizontal, Metrics.spacing16)
                 .padding(.vertical, Metrics.spacing12)
                 .frame(maxWidth: .infinity, alignment: .leading)

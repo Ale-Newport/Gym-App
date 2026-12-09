@@ -13,9 +13,9 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-iOS%2018%2B%20·%20iPadOS-lightgrey?logo=apple)
 ![Swift](https://img.shields.io/badge/Swift-SwiftUI%20·%20SwiftData-F05138?logo=swift&logoColor=white)
-![Unit tests](https://img.shields.io/badge/unit%20tests-934%20passing-brightgreen)
+![Unit tests](https://img.shields.io/badge/unit%20tests-959%20passing-brightgreen)
 ![Languages](https://img.shields.io/badge/languages-10-orange)
-![Dependencies](https://img.shields.io/badge/third--party%20dependencies-0-success)
+![Dependencies](https://img.shields.io/badge/Swift%20packages-2%20(opt--in%20telemetry)-success)
 
 </div>
 
@@ -23,7 +23,7 @@ An iPhone and iPad app that builds a training plan around your goals, equipment 
 
 **Swift · SwiftUI · SwiftData · Swift Charts · iOS 18+**
 
-[Try it in 1 minute](#try-it-in-the-simulator-without-building) · [Build from source](#run-in-simulator) · [Explore the screens](#a-look-inside) · [Engineering guide](docs/ENGINEERING.md) · [Support site](https://ale-newport.github.io/Gym-App/) · [Contributing](CONTRIBUTING.md)
+[Try it in 1 minute](#try-it-in-the-simulator-without-building) · [Build from source](#run-in-simulator) · [Explore the screens](#a-look-inside) · [Engineering guide](docs/ENGINEERING.md) · [Website](https://ale-newport.github.io/Gym-App/) · [Contributing](CONTRIBUTING.md)
 
 ## A look inside
 
@@ -47,7 +47,9 @@ An iPhone and iPad app that builds a training plan around your goals, equipment 
 - **Keeps nutrition close:** calorie and macro targets, food logging, saved meals, recipes and weight trends.
 - **Lets you stay in control:** override recommendations, lock exercises or build a program manually.
 
-No account is required. Core planning and tracking run locally; optional features include HealthKit integration, notifications, widgets, Live Activities and remote food lookup.
+No account is required, ever. Core planning and tracking run locally and offline; optional features include HealthKit integration, notifications, widgets, Live Activities and remote food lookup.
+
+**Forge Pro** is an optional auto-renewing subscription (StoreKit 2, monthly and yearly) for training insights, the programme library and the nutrition coach; everything needed to train and log stays free. Anonymous usage analytics (PostHog, EU) and crash reports (Sentry) are separate opt-ins, off by default, and compiled in but inert in any build without keys. See [subscriptions](docs/SUBSCRIPTIONS.md), [analytics](docs/ANALYTICS.md) and [privacy](docs/PRIVACY.md).
 
 ## Try it in the Simulator without building
 
@@ -61,7 +63,7 @@ cd ~/Downloads && { [ -d Forge.app ] || unzip -oq Forge-Simulator.zip; } && open
 
 ## Run in Simulator
 
-Requires **macOS**, **Xcode 26+** and an installed iOS Simulator runtime. The app targets **iOS 18.0+**. There are no third-party Swift package dependencies to configure.
+Requires **macOS**, **Xcode 26+** and an installed iOS Simulator runtime. The app targets **iOS 18.0+**. Two Swift packages (PostHog and Sentry) resolve automatically; without keys in `Config/Secrets.xcconfig` (see `Config/Secrets.example.xcconfig`) both stay switched off. Run from Xcode and the scheme's StoreKit configuration (`StoreKit/Forge.storekit`) serves test subscriptions locally.
 
 ```bash
 git clone https://github.com/Ale-Newport/Gym-App.git && cd Gym-App && open GymApp.xcodeproj
@@ -117,21 +119,25 @@ flowchart LR
 ## Tests and screenshots
 
 ```bash
-xcodebuild test -project GymApp.xcodeproj -scheme GymApp \
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
+# On a throwaway simulator: UI tests wipe the app's data on the simulator they run on.
+Tools/with-temp-sim.sh "iPhone 18 Pro" -- bash -c \
+  'xcodebuild test -project GymApp.xcodeproj -scheme GymApp -destination "id=$SIM_UDID"'
 
 # Regenerate the English App Store screenshot set.
 Tools/screenshots.sh en
 ```
 
-The unit suite — **934 tests in 82 suites** — runs in about 15 seconds, and CI runs it with a Release
-build of the app and widget on every push and pull request.
+The unit suite — **959 tests in 87 suites** — runs in about 15 seconds, and CI runs it with a Release
+build of the app and widget on every push and pull request. UI tests (`GymAppUITests`) cover onboarding,
+workouts, navigation, nutrition, the paywall and privacy settings, and run Xcode's accessibility audit.
+`Tools/with-temp-sim.sh` runs any of them on a throwaway simulator that is deleted afterwards. See
+[testing](docs/TESTING.md).
 
-The screenshot script requires the device names listed in `Tools/screenshots.sh`. More languages and device captures are available in [Screenshots/](Screenshots/).
+The screenshot script creates temporary simulators of the device types listed in `Tools/screenshots.sh` and deletes them afterwards. More languages and device captures are available in [Screenshots/](Screenshots/).
 
 ## Further reading
 
-The [engineering guide](docs/ENGINEERING.md) covers the algorithms, datasets, localisation, architecture and release workflow. Also see [privacy](docs/PRIVACY.md), [licences and attribution](docs/LICENSES.md) and the [algorithm reference](docs/ALGORITHMS.md).
+The [engineering guide](docs/ENGINEERING.md) covers the algorithms, datasets, localisation, architecture and release workflow. Also see [privacy](docs/PRIVACY.md), [licences and attribution](docs/LICENSES.md), the [algorithm reference](docs/ALGORITHMS.md), [subscriptions and StoreKit](docs/SUBSCRIPTIONS.md), [analytics and crash reporting](docs/ANALYTICS.md), [testing](docs/TESTING.md), [the website](docs/WEBSITE.md), [App Store submission](docs/APP_STORE.md) and the [launch checklist](docs/RELEASE_CHECKLIST.md).
 
 ## Contributing
 

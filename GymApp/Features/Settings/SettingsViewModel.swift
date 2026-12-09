@@ -496,7 +496,7 @@ struct EnumPickerRow<Value: Hashable & Identifiable>: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .pickerStyle(.menu)
-        .tint(Color.appAccent)
+        .tint(Color.appAccentText)
         .frame(minHeight: Metrics.minimumTapTarget)
     }
 }

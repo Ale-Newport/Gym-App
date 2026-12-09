@@ -47,7 +47,7 @@ enum WidgetPalette {
     }
 
     /// Training accent — the app's warm red-orange.
-    static let accent = dynamic(light: 0xF9531D, dark: 0xFF6633)
+    static let accent = dynamic(light: 0xF9531D, dark: 0xE8511F)
     /// Nutrition accent, so food and training read as distinct areas here too.
     static let nutrition = dynamic(light: 0x1E9E62, dark: 0x35C77F)
     /// Rest, recovery and anything calm.
@@ -59,7 +59,7 @@ enum WidgetPalette {
 
     static let textPrimary = dynamic(light: 0x111213, dark: 0xF5F5F4)
     static let textSecondary = dynamic(light: 0x5C5F63, dark: 0xA1A5AA)
-    static let textTertiary = dynamic(light: 0x8E9296, dark: 0x71767B)
+    static let textTertiary = dynamic(light: 0x6E7276, dark: 0x80858A)
 
     static let warning = dynamic(light: 0xB8730B, dark: 0xE8A33D)
 

@@ -530,7 +530,7 @@ struct PlannedExerciseRow: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            .tint(Color.appAccent)
+            .tint(Color.appAccentText)
 
             HStack(spacing: Metrics.spacing8) {
                 ToggleChip(

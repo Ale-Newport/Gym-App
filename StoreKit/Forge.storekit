@@ -1,0 +1,128 @@
+{
+  "appPolicies": {
+    "eula": "",
+    "policies": [
+      {
+        "locale": "en_US",
+        "policyText": "",
+        "policyURL": "https://ale-newport.github.io/Gym-App/privacy/"
+      }
+    ]
+  },
+  "identifier": "F0A6C2E1",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_askToBuyEnabled": false,
+    "_billingGracePeriodEnabled": false,
+    "_billingIssuesEnabled": false,
+    "_disableDialogs": false,
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_renewalBillingIssuesEnabled": false,
+    "_storefront": "USA",
+    "_storeKitErrors": [],
+    "_timeRate": 0
+  },
+  "subscriptionGroups": [
+    {
+      "id": "F0A6C201",
+      "localizations": [],
+      "name": "Forge Pro",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "billingPlans": [
+            {
+              "billingPlanType": "BILLED_UPFRONT",
+              "commitmentDisplayPrice": "39.99",
+              "displayPrice": "39.99",
+              "internalID": "F0A6C2B1",
+              "isEnabled": true
+            }
+          ],
+          "codeOffers": [],
+          "displayPrice": "39.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "F0A6C2Y1",
+          "introductoryOffer": {
+            "billingPlanType": "BILLED_UPFRONT",
+            "internalID": "F0A6C2T1",
+            "numberOfPeriods": 1,
+            "paymentMode": "free",
+            "subscriptionPeriod": "P1W"
+          },
+          "introductoryOffers": [
+            {
+              "billingPlanType": "BILLED_UPFRONT",
+              "internalID": "F0A6C2T1",
+              "numberOfPeriods": 1,
+              "paymentMode": "free",
+              "subscriptionPeriod": "P1W"
+            }
+          ],
+          "localizations": [
+            {
+              "description": "Insights, program library and nutrition coach.",
+              "displayName": "Forge Pro (Yearly)",
+              "locale": "en_US"
+            },
+            {
+              "description": "Estad\u00edsticas, biblioteca de programas y coach de nutrici\u00f3n.",
+              "displayName": "Forge Pro (anual)",
+              "locale": "es_ES"
+            }
+          ],
+          "productID": "com.alejandronewport.forge.pro.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Forge Pro Yearly",
+          "subscriptionGroupID": "F0A6C201",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "billingPlans": [
+            {
+              "billingPlanType": "BILLED_UPFRONT",
+              "commitmentDisplayPrice": "4.99",
+              "displayPrice": "4.99",
+              "internalID": "F0A6C2B1",
+              "isEnabled": true
+            }
+          ],
+          "codeOffers": [],
+          "displayPrice": "4.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "F0A6C2M1",
+          "introductoryOffer": null,
+          "introductoryOffers": [],
+          "localizations": [
+            {
+              "description": "Insights, program library and nutrition coach.",
+              "displayName": "Forge Pro (Monthly)",
+              "locale": "en_US"
+            },
+            {
+              "description": "Estad\u00edsticas, biblioteca de programas y coach de nutrici\u00f3n.",
+              "displayName": "Forge Pro (mensual)",
+              "locale": "es_ES"
+            }
+          ],
+          "productID": "com.alejandronewport.forge.pro.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Forge Pro Monthly",
+          "subscriptionGroupID": "F0A6C201",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 5,
+    "minor": 0
+  }
+}

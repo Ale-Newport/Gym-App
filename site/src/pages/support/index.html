@@ -1,0 +1,98 @@
+<!--page {"title": "Support · Forge", "description": "Get help with Forge: how to report a problem, and fixes for reminders, missing foods, moving to a new phone, Forge Pro, Apple Health, crashes and redoing setup.", "nav": "support", "bodyClass": "doc-page"} -->
+<article class="doc">
+  <h1>Support</h1>
+  <p class="intro">Most questions have a quick answer below. If yours does not, tell us what happened and we will look into it. There is no account to check and no server holding your data, so the details you send are what we have to go on.</p>
+  {{updatedLine}}
+
+  <nav class="toc" aria-labelledby="toc-h">
+    <h2 id="toc-h">On this page</h2>
+    <ol>
+      <li><a href="#help">How to get help</a></li>
+      <li><a href="#report">What to include in a report</a></li>
+      <li><a href="#reminders">Reminders are not arriving</a></li>
+      <li><a href="#food">A food is missing</a></li>
+      <li><a href="#new-phone">Moving to a new phone</a></li>
+      <li><a href="#pro">Forge Pro is not showing</a></li>
+      <li><a href="#health">Apple Health is not syncing</a></li>
+      <li><a href="#crashes">The app feels slow or crashes</a></li>
+      <li><a href="#setup">Redoing setup or starting over</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="help">How to get help</h2>
+  <ul>
+    <li><strong>GitHub Issues.</strong> Open an issue at <a href="{{issuesUrl}}">GitHub</a> to report a problem or suggest an idea. Issues are public and need a GitHub account, so please leave out anything personal: your name, body measurements, health details or a backup file.</li>
+    <li><strong>Email.</strong> Support by email: {{pending:supportEmail}}.</li>
+  </ul>
+  <p>For privacy requests, see <a href="{{link:/contact/}}#privacy">Contact</a>. Security problems should be reported privately, never in a public issue: see <a href="{{link:/contact/}}#security">Security reports</a>. Questions about payments and refunds go to Apple; see <a href="{{link:/subscriptions/}}#refunds">Refunds</a>.</p>
+
+  <h2 id="report">What to include in a report</h2>
+  <ul>
+    <li>Your iOS or iPadOS version (in iOS Settings › General › About).</li>
+    <li>Your device, for example the iPhone or iPad model.</li>
+    <li>Your Forge version, shown in Forge under Settings › About › Version.</li>
+    <li>The steps that lead to the problem, what you expected and what happened instead.</li>
+    <li>A screenshot, if it helps. Check that it shows nothing you would rather keep private.</li>
+  </ul>
+
+  <h2 id="reminders">Reminders are not arriving</h2>
+  <p>Forge schedules its reminders on your device. There is no push server, so they do not depend on a connection.</p>
+  <ol>
+    <li>In Forge, open Settings › Notifications and check that <strong>Allow notifications</strong> is on, and that the reminder you want is switched on with a time.</li>
+    <li>If Forge says notifications are turned off in iOS Settings, tap <strong>Open iOS Settings</strong> and allow notifications for Forge.</li>
+    <li>Check that a Focus mode is not silencing Forge at that time of day.</li>
+  </ol>
+
+  <h2 id="food">A food is missing</h2>
+  <ul>
+    <li><strong>Offline, you see the built-in database.</strong> Forge ships with a food database compiled from USDA FoodData Central that works without a connection. Packaged products are found through online search and barcode lookups on Open Food Facts, which need a connection.</li>
+    <li><strong>The barcode is not found.</strong> Not every product is in Open Food Facts yet. Add the food yourself and the barcode is saved with it, so the next scan finds it.</li>
+    <li><strong>The camera does not open.</strong> Forge needs camera access to scan barcodes. Turn it on for Forge in iOS Settings, or type the digits printed under the barcode instead.</li>
+    <li><strong>Something you eat often.</strong> Create a custom food, a recipe or a saved meal. They stay on your device.</li>
+  </ul>
+  <p>Food values are estimates, rounded for everyday use.</p>
+
+  <h2 id="new-phone">Moving to a new phone</h2>
+  <p>Forge has no account and does not sync through iCloud, so your data moves with your device, not with a login.</p>
+  <ul>
+    <li><strong>Restore your device backup.</strong> An iCloud Backup or a computer backup includes Forge like any other app.</li>
+    <li><strong>Or move a Forge backup.</strong> On the old device, use Settings › Data › Export data to create a complete backup. On the new one, install Forge and use Settings › Data › Import backup.</li>
+    <li><strong>Forge Pro</strong> comes back with <strong>Restore purchases</strong>; see <a href="#pro">the next section</a>. Restoring a purchase does not bring back workouts.</li>
+  </ul>
+  <p>Step-by-step instructions: <a href="{{link:/data-privacy/}}#backup">Back up or move to a new device</a>.</p>
+
+  <h2 id="pro">Forge Pro is not showing after a purchase or reinstall</h2>
+  <ol>
+    <li>Check that the App Store on this device is signed in with the Apple Account you used to subscribe.</li>
+    <li>In Forge, open Settings › Forge Pro and tap <strong>Restore purchases</strong>. This asks the App Store to check your subscription again.</li>
+    <li>If Settings › Forge Pro shows a payment problem, update your payment method in your Apple Account.</li>
+  </ol>
+  <p>If the subscription was cancelled and its period has ended, or Apple refunded it, Pro switches off. Nothing you logged is deleted. More in <a href="{{link:/subscriptions/}}#restore">Restoring a purchase</a>.</p>
+
+  <h2 id="health">Apple Health is not syncing</h2>
+  <ul>
+    <li>In Forge, open Settings › Health and check that Forge is connected. If not, tap <strong>Connect to Health</strong>.</li>
+    <li>iOS asks about each type of data separately. To change an answer, open the Health app and go to Sharing › Apps › Forge, or use iOS Settings › Health.</li>
+    <li>Health never tells an app whether reading was allowed, so Forge cannot tell you that a type is switched off. If body weight or steps are missing, check that type in the Health app first.</li>
+    <li>Forge reads body weight, height, active energy, steps, sleep and workouts, and writes the workouts and weigh-ins you log, when you allow it.</li>
+  </ul>
+  <p>Every part of Forge works without Health.</p>
+
+  <h2 id="crashes">The app feels slow or crashes</h2>
+  <ol>
+    <li>Install the latest version of Forge from the App Store, and the latest iOS update.</li>
+    <li>Close Forge from the app switcher and open it again.</li>
+    <li>If it keeps happening, you can turn on <strong>Send crash reports</strong> in Settings › Privacy. It is optional and off by default. Reports are technical: they never contain your training, health, body or food data, or anything you type.</li>
+    <li><a href="#help">Tell us</a> what you were doing when it happened, with the details listed in <a href="#report">What to include</a>.</li>
+  </ol>
+  <p>If Forge closed during a workout, open it again: you can resume the interrupted session.</p>
+
+  <h2 id="setup">Redoing setup or starting over</h2>
+  <ul>
+    <li><strong>Answer the setup questions again.</strong> Settings › About › <strong>Run setup again</strong> rebuilds your profile and programme. Your workouts, personal records and food log are kept.</li>
+    <li><strong>Change one thing.</strong> You can change your goal, training days or equipment in Settings at any time without redoing setup.</li>
+    <li><strong>Erase everything.</strong> Settings › Data › <strong>Reset all data</strong> deletes your profile, programmes, history, food log and settings from the device, after you type a confirmation word. Export a backup first if you might want any of it back. This does not cancel a Forge Pro subscription.</li>
+  </ul>
+
+  <p>See also: <a href="{{link:/faq/}}">Frequently asked questions</a> · <a href="{{link:/subscriptions/}}">Forge Pro subscriptions</a> · <a href="{{link:/data-privacy/}}">Your data, step by step</a> · <a href="{{link:/contact/}}">Contact</a></p>
+</article>

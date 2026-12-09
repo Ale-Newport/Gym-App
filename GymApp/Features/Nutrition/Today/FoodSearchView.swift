@@ -94,6 +94,7 @@ final class FoodSearchViewModel {
         // A catalogue record the user already has as a stored row would otherwise appear twice.
         let knownCatalogIDs = Set(storedResults.compactMap(\.catalogID))
         catalogResults = results.filter { !knownCatalogIDs.contains($0.externalID) }
+        Analytics.track(.searchPerformed(area: .foods, hasResults: hasAnyResult))
     }
 
     /// Explicit online search. Failures degrade to the local results already on screen.

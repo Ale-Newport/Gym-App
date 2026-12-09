@@ -14,6 +14,8 @@ import Foundation
 /// equipment?" a question the code has to answer at runtime instead of by construction.
 enum OnboardingStep: String, CaseIterable, Identifiable, Hashable, Sendable {
     case welcome
+    /// Optional analytics and crash reports. Only in builds that have a key for either service.
+    case privacy
     case about
     case goal
     case week
@@ -29,6 +31,7 @@ enum OnboardingStep: String, CaseIterable, Identifiable, Hashable, Sendable {
     var symbolName: String {
         switch self {
         case .welcome: "sparkles"
+        case .privacy: "hand.raised"
         case .about: "person.crop.circle"
         case .goal: "target"
         case .week: "calendar"
@@ -67,11 +70,16 @@ enum OnboardingStep: String, CaseIterable, Identifiable, Hashable, Sendable {
 struct OnboardingStepPlan: Hashable, Sendable {
     let steps: [OnboardingStep]
 
-    static let firstRun = OnboardingStepPlan(steps: OnboardingStep.allCases)
-    static let returning = OnboardingStepPlan(steps: OnboardingStep.allCases.filter { $0 != .welcome })
+    static let firstRun = OnboardingStepPlan(steps: OnboardingStep.allCases.filter { $0 != .privacy })
+    static let returning = OnboardingStepPlan(
+        steps: OnboardingStep.allCases.filter { $0 != .welcome && $0 != .privacy })
+    /// First run in a build that can send analytics or crash reports: the choice comes straight
+    /// after the welcome, before anything could be measured. Returning users change it in Settings.
+    static let firstRunAskingPrivacy = OnboardingStepPlan(steps: OnboardingStep.allCases)
 
-    static func plan(isReturningUser: Bool) -> OnboardingStepPlan {
-        isReturningUser ? .returning : .firstRun
+    static func plan(isReturningUser: Bool, asksPrivacy: Bool = false) -> OnboardingStepPlan {
+        if isReturningUser { return .returning }
+        return asksPrivacy ? .firstRunAskingPrivacy : .firstRun
     }
 
     var first: OnboardingStep { steps.first ?? .about }

@@ -1,0 +1,13 @@
+// Forge build configuration, shared by Debug and Release.
+//
+// Every service key is empty here, which keeps PostHog and Sentry switched off. To enable them,
+// copy Config/Secrets.example.xcconfig to Config/Secrets.xcconfig (git-ignored) and fill it in.
+// Both keys are client keys designed to ship inside apps; they are kept out of git anyway so that
+// forks and local builds never report into the production projects.
+
+FORGE_POSTHOG_KEY =
+// PostHog EU cloud, so event data is stored in the EU.
+FORGE_POSTHOG_HOST = https:/$()/eu.i.posthog.com
+FORGE_SENTRY_DSN =
+
+#include? "Secrets.xcconfig"

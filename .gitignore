@@ -76,3 +76,13 @@ AuthKey_*.p8
 .idea/
 .vscode/
 *.swp
+
+# Service keys for local and release builds (see Config/Secrets.example.xcconfig)
+Config/Secrets.xcconfig
+
+# Website build output and test tooling
+/_site/
+/site/node_modules/
+/site/test-results/
+/site/playwright-report/
+/site/lighthouse/

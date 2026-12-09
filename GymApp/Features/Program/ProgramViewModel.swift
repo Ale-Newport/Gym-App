@@ -613,6 +613,7 @@ final class ProgramViewModel {
                 )
             }
             notice = L("program.notice.regenerated")
+            Analytics.track(.programCreated(source: .regenerated))
             reload()
         } catch {
             actionError = message(for: error)
@@ -725,6 +726,7 @@ final class ProgramViewModel {
                 profile: context.profile
             )
             self.notice = L("program.notice.created")
+            Analytics.track(.programCreated(source: .manual))
         }
     }
 
@@ -733,6 +735,7 @@ final class ProgramViewModel {
         perform(.full) {
             try ProgramRepository(context: modelContext).clone(program, title: title)
             self.notice = L("program.notice.cloned")
+            Analytics.track(.programCreated(source: .cloned))
         }
     }
 
