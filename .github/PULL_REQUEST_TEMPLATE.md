@@ -17,4 +17,4 @@
 <!-- Anything the reviewer should look at first, trade-offs, follow-ups. -->
 
 ---
-Every pull request needs the code owner's approval and green CI before it can be merged.
+Only the maintainer can merge a pull request, and only once CI is green.

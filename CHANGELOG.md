@@ -60,7 +60,8 @@ All notable changes to Forge are recorded here. The format follows
 - Swift sources are formatted with the swift-format bundled in Xcode, checked in CI.
 - The UI test suite runs in CI; one test no longer depends on the simulator's language.
 - A test pins the 1.0 storage schema so a model change cannot ship without a migration.
-- Dependabot's GitHub Actions updates merge automatically once approved and green.
+- Dependabot's GitHub Actions updates wait for the maintainer to merge them.
+- CodeQL runs as a workflow that builds the Swift app the same way CI does.
 
 ## [1.0.0] — 2026-11-19
 
