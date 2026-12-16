@@ -53,8 +53,8 @@ Apple's own sheets.
 
 - Free forever: logging workouts, the exercise library and animations, the generated programme,
   history, records, nutrition logging, data export/import.
-- Forge Pro (auto-renewing subscription, monthly and yearly; a free trial may be offered on the
-  yearly plan): training insights (strength trends, weekly volume per muscle, adherence, nutrition
+- Forge Pro (auto-renewing subscription, weekly and monthly, both starting with a one-week free
+  trial): training insights (strength trends, weekly volume per muscle, adherence, nutrition
   progress), the programme library (several programmes, templates, cloning, versions) and the
   nutrition coach (weekly calorie adjustments, meal suggestions).
 - Prices are set in App Store Connect and are not decided yet. The website never states a price.

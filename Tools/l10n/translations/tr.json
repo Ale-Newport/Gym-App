@@ -3135,6 +3135,7 @@
   "store.title": "Forge Pro",
   "store.plan.yearly": "Yıllık",
   "store.plan.monthly": "Aylık",
+  "store.plan.weekly": "Haftalık",
   "store.pricePer.day": "%@ / gün",
   "store.pricePer.week": "%@ / hafta",
   "store.pricePer.month": "%@ / ay",

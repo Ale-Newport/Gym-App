@@ -18,8 +18,11 @@ metadata, or be added later — the screenshots already exist for all ten.
 | Devices | iPhone and iPad, iOS 18.0 or later |
 | Encryption | `ITSAppUsesNonExemptEncryption = false` — no export-compliance questions |
 
-To upload: Organizer → select the archive → **Distribute App** → **App Store Connect** → **Upload**.
-For the next build, bump `CURRENT_PROJECT_VERSION`, run `Tools/regen.sh`, then Product → Archive.
+To upload from the command line: `Tools/archive.sh --upload` (archives the Release build, signs it
+for the App Store and uploads it; the build number is the date and time, so every upload is new).
+`Tools/archive.sh` alone stops at `build/export/Forge.ipa`. From Xcode: Organizer → select the
+archive → **Distribute App** → **App Store Connect** → **Upload** (bump `CURRENT_PROJECT_VERSION`
+first).
 
 ## 2. App information
 
@@ -80,7 +83,7 @@ YOU STAY IN CHARGE
 Override any recommendation, lock any exercise, or build a program from scratch. Track history, personal records and body weight, and keep your next workout and today's macros on a widget.
 
 FORGE PRO (OPTIONAL)
-Everything above is free. Forge Pro adds strength trends, weekly volume per muscle, adherence and nutrition progress; a library of programmes with templates, cloning and versions; and a nutrition coach that adjusts calories from your weight trend and suggests meals that fit your day. Monthly or yearly subscription; any free trial is shown before you confirm.
+Everything above is free. Forge Pro adds strength trends, weekly volume per muscle, adherence and nutrition progress; a library of programmes with templates, cloning and versions; and a nutrition coach that adjusts calories from your weight trend and suggests meals that fit your day. Weekly or monthly subscription, both starting with a one-week free trial for new subscribers; the price is shown before you confirm.
 
 PRIVATE BY DESIGN
 No account, no ads, no tracking. Your data stays on your device. Anonymous usage statistics and crash reports are off unless you turn them on. Apple Health is optional, and you can export or back up everything at any time.
@@ -116,7 +119,7 @@ TÚ TIENES EL CONTROL
 Cambia cualquier recomendación, bloquea cualquier ejercicio o crea un programa desde cero. Sigue tu historial, tus récords personales y tu peso, y ten tu próximo entreno y los macros del día en un widget.
 
 FORGE PRO (OPCIONAL)
-Todo lo anterior es gratis. Forge Pro añade tendencias de fuerza, volumen semanal por músculo, adherencia y progreso de nutrición; una biblioteca de programas con plantillas, duplicados y versiones; y un coach de nutrición que ajusta las calorías según la tendencia de tu peso y te sugiere comidas que encajan en tu día. Suscripción mensual o anual; cualquier prueba gratuita se muestra antes de confirmar.
+Todo lo anterior es gratis. Forge Pro añade tendencias de fuerza, volumen semanal por músculo, adherencia y progreso de nutrición; una biblioteca de programas con plantillas, duplicados y versiones; y un coach de nutrición que ajusta las calorías según la tendencia de tu peso y te sugiere comidas que encajan en tu día. Suscripción semanal o mensual, ambas con una semana de prueba gratuita para nuevos suscriptores; el precio se muestra antes de confirmar.
 
 PRIVADA DE SERIE
 Sin cuenta, sin anuncios, sin rastreo. Tus datos se quedan en tu dispositivo. Las estadísticas de uso anónimas y los informes de fallos están desactivados salvo que los actives. Salud de Apple es opcional, y puedes exportar o hacer copia de todo cuando quieras.
@@ -193,22 +196,23 @@ Forge needs no account and works fully offline. On first launch a five-screen se
 - Notifications are local. The setup asks on the app's own screen first and only shows the iOS permission prompt if the user turns a reminder on; "Not now" never asks. Nothing is scheduled without both yes answers.
 - Calorie, macro and training figures are estimates for healthy adults, not medical advice; the app says so next to its energy targets and in Settings → Legal.
 - Exercise illustrations are original 3D renders made for this app.
-- Forge Pro (auto-renewable, monthly and yearly, one subscription group) unlocks Progress → Strength/Volume/Adherence/Nutrition, Program → versions/templates/clone, and Nutrition → meal suggestions and target proposals. The paywall opens from any locked item or Settings → Forge Pro → See plans; it has Restore purchases, Terms of Use and Privacy Policy links and a close button. Purchases are verified on device with StoreKit 2; no server or account is involved. Settings → Forge Pro also offers manage/cancel, refund request and offer-code redemption through Apple's sheets.
+- Forge Pro (auto-renewable, monthly and weekly, one subscription group, each with a one-week free trial) unlocks Progress → Strength/Volume/Adherence/Nutrition, Program → versions/templates/clone, and Nutrition → meal suggestions and target proposals. The paywall opens from any locked item or Settings → Forge Pro → See plans; it has Restore purchases, Terms of Use and Privacy Policy links and a close button. Purchases are verified on device with StoreKit 2; no server or account is involved. Settings → Forge Pro also offers manage/cancel, refund request and offer-code redemption through Apple's sheets.
 - Usage statistics (PostHog) and crash reports (Sentry) are opt-in, off by default, and never include health, body, food or training data.
 ```
 
 ## 7. In-app purchases
 
-| Field | Yearly | Monthly |
+| Field | Monthly | Weekly |
 |---|---|---|
 | Type | Auto-renewable subscription | Auto-renewable subscription |
-| Product ID | `com.alejandronewport.forge.pro.yearly` | `com.alejandronewport.forge.pro.monthly` |
-| Subscription group | *Forge Pro* (both in the same group; yearly ranked above monthly) | |
-| Duration | 1 year | 1 month |
-| Price | **Owner's decision — not set** | **Owner's decision — not set** |
-| Introductory offer | Free trial (length is the owner's decision; the local config uses 1 week) | None |
-| Display name (EN / ES) | Forge Pro Yearly / Forge Pro anual | Forge Pro Monthly / Forge Pro mensual |
-| Description (EN) | Insights, programme library and nutrition coach, billed yearly. | Insights, programme library and nutrition coach, billed monthly. |
+| Product ID | `com.alejandronewport.forge.pro.monthly` | `com.alejandronewport.forge.pro.weekly` |
+| Subscription group | *Forge Pro* (both in the same group; monthly is level 1, weekly level 2) | |
+| Duration | 1 month | 1 week |
+| Price | **Owner's decision** (local test config: 6.99) | **Owner's decision** (local test config: 2.49) |
+| Introductory offer | Free trial, **1 week**, new subscribers, all territories | Free trial, **1 week**, new subscribers, all territories |
+| Display name (EN / ES) | Forge Pro Monthly / Forge Pro mensual | Forge Pro Weekly / Forge Pro semanal |
+| Description (EN) | Insights, programme library and nutrition coach, billed monthly. | Insights, programme library and nutrition coach, billed weekly. |
+| Description (ES) | Estadísticas, biblioteca de programas y coach de nutrición, cobro mensual. | Estadísticas, biblioteca de programas y coach de nutrición, cobro semanal. |
 | Review screenshot | The paywall (`PaywallView`) on iPhone | same |
 
 The product IDs are fixed in `GymApp/Core/Store/AppConfig.swift`; prices and trials come from App

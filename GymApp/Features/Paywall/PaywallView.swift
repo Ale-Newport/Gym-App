@@ -258,7 +258,8 @@ struct PaywallView: View {
             let outcome = try await store.handle(try await purchase(product))
             switch outcome {
             case .purchased:
-                Analytics.track(.purchaseCompleted(productID: product.id))
+                Analytics.track(
+                    .purchaseCompleted(productID: product.id, isTrial: store.entitlement?.isIntroOffer == true))
                 Haptics.success()
                 dismiss()
             case .pending:
@@ -379,6 +380,7 @@ enum StoreFormat {
         switch product.subscription?.subscriptionPeriod.unit {
         case .year: L("store.plan.yearly")
         case .month: L("store.plan.monthly")
+        case .week: L("store.plan.weekly")
         default: product.displayName
         }
     }

@@ -8,7 +8,7 @@ All notable changes to Forge are recorded here. The format follows
 
 ### Added
 
-- **Forge Pro**, an optional auto-renewable subscription (monthly and yearly, one group) built on
+- **Forge Pro**, an optional auto-renewable subscription (weekly and monthly, one group, one-week free trial) built on
   StoreKit 2 with on-device verification: deeper Progress insights, a programme library with
   templates, cloning and versions, and a nutrition coach. Training, logging, the exercise library,
   nutrition tracking, widgets, Health and backups stay free. A clear paywall with restore, terms

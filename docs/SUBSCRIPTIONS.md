@@ -16,10 +16,11 @@ gains a server or an Android version, revisit this.
 
 | | Product ID | Period | Intro offer |
 |---|---|---|---|
-| Yearly | `com.alejandronewport.forge.pro.yearly` | 1 year | Free trial (owner sets length) |
-| Monthly | `com.alejandronewport.forge.pro.monthly` | 1 month | — |
+| Monthly | `com.alejandronewport.forge.pro.monthly` | 1 month | Free trial, 1 week |
+| Weekly | `com.alejandronewport.forge.pro.weekly` | 1 week | Free trial, 1 week |
 
-One subscription group, *Forge Pro*, yearly ranked above monthly. IDs live in
+One subscription group, *Forge Pro*, monthly ranked above weekly. Apple gives each Apple Account one
+introductory offer per group, so the free week is taken once, whichever plan starts it. IDs live in
 `GymApp/Core/Store/AppConfig.swift`. **Prices are never in code**: the paywall formats
 `Product.displayPrice` and `Product.priceFormatStyle` from the App Store. `StoreKit/Forge.storekit`
 has placeholder test prices for local runs only.

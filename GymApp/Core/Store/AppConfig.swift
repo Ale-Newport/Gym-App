@@ -38,9 +38,11 @@ enum AppConfig {
     /// offers are set in App Store Connect (and mirrored in `StoreKit/Forge.storekit` for local
     /// testing); the app only ever shows what StoreKit returns.
     enum Pro {
-        static let yearly = "com.alejandronewport.forge.pro.yearly"
         static let monthly = "com.alejandronewport.forge.pro.monthly"
-        /// Display order on the paywall: the plan most people pick first.
-        static let productIDs = [yearly, monthly]
+        static let weekly = "com.alejandronewport.forge.pro.weekly"
+        /// Display order on the paywall: the plan most people pick first. Both plans start with a
+        /// one-week free trial (an introductory offer set in App Store Connect); Apple grants one
+        /// introductory offer per subscription group, so a user gets the trial once, not per plan.
+        static let productIDs = [monthly, weekly]
     }
 }

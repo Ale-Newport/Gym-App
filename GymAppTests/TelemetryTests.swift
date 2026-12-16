@@ -105,7 +105,7 @@ struct TelemetryTests {
             .workoutCompleted(duration: .init(seconds: 2700)),
             .searchPerformed(area: .foods, hasResults: true),
             .filterApplied(area: .exercises, filter: "muscle"),
-            .purchaseFailed(productID: AppConfig.Pro.yearly, reason: "SKErrorDomain.2"),
+            .purchaseFailed(productID: AppConfig.Pro.weekly, reason: "SKErrorDomain.2"),
         ]
         let forbidden = ["weight", "height", "age", "query", "name", "kg", "reps"]
         for event in events {

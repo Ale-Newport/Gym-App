@@ -3088,6 +3088,7 @@
   "store.title": "Forge Pro",
   "store.plan.yearly": "연간",
   "store.plan.monthly": "월간",
+  "store.plan.weekly": "주간",
   "store.pricePer.day": "%@ / 일",
   "store.pricePer.week": "%@ / 주",
   "store.pricePer.month": "%@ / 월",
