@@ -40,9 +40,9 @@ Also set the support URL and email in App Store Connect to match.
 - [ ] Accept the **Paid Applications** agreement and complete banking and tax (needed even for
       TestFlight purchases).
 - [ ] Create the app record (see [APP_STORE.md](APP_STORE.md) §8).
-- [ ] Create the subscription group *Forge Pro* with `com.alejandronewport.forge.pro.yearly` and
-      `…monthly`. **Set the prices** and decide the yearly free trial (the local test config uses
-      1 week; nothing in the app assumes a length). Add localised display names (EN, ES).
+- [ ] Create the subscription group *Forge Pro* with `com.alejandronewport.forge.pro.monthly` and
+      `…weekly`. **Set the prices** and add to each an introductory offer: *Free*, 1 week, new
+      subscribers, all territories. Add localised display names (EN, ES).
 - [ ] App Privacy questionnaire as in [APP_STORE.md](APP_STORE.md) §4.
 - [ ] Standard Apple EULA; Terms of Use and Privacy Policy links in the description (already in
       the text).
@@ -58,12 +58,13 @@ Also set the support URL and email in App Store Connect to match.
 ## 5. Build, TestFlight and device checks
 
 - [ ] `Config/Secrets.xcconfig` filled (or deliberately empty).
-- [ ] Archive (Product → Archive, *Any iOS Device*), upload, then `Tools/upload-dsyms.sh`.
+- [ ] `Tools/archive.sh --upload` (archive, sign, upload, then dSYMs to Sentry when configured).
+      Or Product → Archive in Xcode and upload from the Organizer.
 - [ ] TestFlight on a real iPhone and iPad:
   - [ ] Setup: reminders on / *Not now* (no system prompt after *Not now*).
   - [ ] A full workout with the app in the background; rest timer and Live Activity end correctly.
   - [ ] Barcode scan; Health grant and deny.
-  - [ ] Sandbox: buy yearly (trial shown before confirming), buy monthly, cancel, let it expire
+  - [ ] Sandbox: buy monthly (1-week trial shown before confirming), switch to weekly, cancel, let it expire
         (Pro locks again, nothing is lost), restore on a second device, request a refund, redeem
         an offer code.
   - [ ] Analytics and crash switches: off by default; with keys and consent, events reach PostHog

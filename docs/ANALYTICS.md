@@ -56,7 +56,8 @@ dates. `TelemetryTests.propertiesAreContentFree` pins that.
 | `filter_applied` | `area`, `filter` (filter kind, e.g. muscle) | `ExerciseLibraryView` |
 | `paywall_viewed` | `source`: settings, progress, programLibrary, nutritionCoach | `PaywallView` |
 | `paywall_plan_selected` | `product_id` | `PaywallView` |
-| `purchase_started` / `_completed` / `_cancelled` / `_pending` | `product_id` | `PaywallView` |
+| `purchase_started` / `_cancelled` / `_pending` | `product_id` | `PaywallView` |
+| `purchase_completed` | `product_id`, `is_trial` (started the free trial) | `PaywallView` |
 | `purchase_failed` | `product_id`, `reason` (error domain.code) | `PaywallView` |
 | `restore_started` / `restore_failed` | — | `PaywallView`, `SubscriptionSettingsView` |
 | `restore_completed` | `is_pro` | same |
@@ -72,7 +73,7 @@ person profiles are off.
 2. **Habit:** `onboarding_completed` → `program_created` → `workout_completed` (second occurrence
    within 7 days).
 3. **Monetisation:** `paywall_viewed` (by `source`) → `paywall_plan_selected` → `purchase_started` →
-   `purchase_completed`; watch `purchase_failed.reason` and `purchase_pending`.
+   `purchase_completed` (split by `is_trial`: trial starts vs. direct paid purchases); watch `purchase_failed.reason` and `purchase_pending`.
 4. **Setup drop-off:** `onboarding_step_completed` broken down by `step_number`.
 
 Remember the denominator is only people who opted in; conversion rates are indicative, not census

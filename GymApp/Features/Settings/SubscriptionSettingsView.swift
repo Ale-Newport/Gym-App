@@ -110,7 +110,7 @@ struct SubscriptionSettingsView: View {
     private var statusDetail: String? {
         guard let entitlement = store.entitlement else { return nil }
         let plan =
-            entitlement.productID == AppConfig.Pro.yearly ? L("store.plan.yearly") : L("store.plan.monthly")
+            entitlement.productID == AppConfig.Pro.weekly ? L("store.plan.weekly") : L("store.plan.monthly")
         guard let date = entitlement.expirationDate?.formatted(date: .long, time: .omitted) else { return plan }
         if entitlement.isInGracePeriod { return L("store.status.grace", plan, date) }
         if entitlement.isIntroOffer { return L("store.status.trial", plan, date) }

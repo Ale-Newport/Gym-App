@@ -78,7 +78,7 @@ final class SubscriptionStore {
         static func fixedPro() -> SubscriptionStore {
             let store = SubscriptionStore(defaults: UserDefaults(suiteName: "forge.uitest.store")!)
             store.entitlement = Entitlement(
-                productID: AppConfig.Pro.yearly, expirationDate: nil, isIntroOffer: false,
+                productID: AppConfig.Pro.monthly, expirationDate: nil, isIntroOffer: false,
                 willAutoRenew: true, isInGracePeriod: false)
             store.isFixed = true
             return store

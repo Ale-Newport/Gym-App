@@ -3182,6 +3182,7 @@
   "store.title": "Forge Pro",
   "store.plan.yearly": "Annuelle",
   "store.plan.monthly": "Mensuelle",
+  "store.plan.weekly": "Hebdomadaire",
   "store.pricePer.day": "%@ / jour",
   "store.pricePer.week": "%@ / semaine",
   "store.pricePer.month": "%@ / mois",

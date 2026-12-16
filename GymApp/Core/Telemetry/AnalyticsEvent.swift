@@ -41,7 +41,8 @@ enum AnalyticsEvent: Equatable, Sendable {
     case paywallViewed(source: PaywallSource)
     case paywallPlanSelected(productID: String)
     case purchaseStarted(productID: String)
-    case purchaseCompleted(productID: String)
+    /// `isTrial`: the purchase started the free trial rather than a paid period.
+    case purchaseCompleted(productID: String, isTrial: Bool)
     case purchaseCancelled(productID: String)
     case purchasePending(productID: String)
     case purchaseFailed(productID: String, reason: String)
@@ -117,9 +118,11 @@ enum AnalyticsEvent: Equatable, Sendable {
             ["area": .code(area.rawValue), "filter": .code(filter)]
         case .paywallViewed(let source):
             ["source": .code(source.rawValue)]
-        case .paywallPlanSelected(let id), .purchaseStarted(let id), .purchaseCompleted(let id),
-            .purchaseCancelled(let id), .purchasePending(let id):
+        case .paywallPlanSelected(let id), .purchaseStarted(let id), .purchaseCancelled(let id),
+            .purchasePending(let id):
             ["product_id": .code(id)]
+        case .purchaseCompleted(let id, let isTrial):
+            ["product_id": .code(id), "is_trial": .flag(isTrial)]
         case .purchaseFailed(let id, let reason):
             ["product_id": .code(id), "reason": .code(reason)]
         case .restoreCompleted(let isPro):

@@ -50,7 +50,7 @@ An iPhone and iPad app that builds a training plan around your goals, equipment 
 
 No account is required, ever. Core planning and tracking run locally and offline; optional features include HealthKit integration, notifications, widgets, Live Activities and remote food lookup.
 
-**Forge Pro** is an optional auto-renewing subscription (StoreKit 2, monthly and yearly) for training insights, the programme library and the nutrition coach; everything needed to train and log stays free. Anonymous usage analytics (PostHog, EU) and crash reports (Sentry) are separate opt-ins, off by default, and compiled in but inert in any build without keys. See [subscriptions](docs/SUBSCRIPTIONS.md), [analytics](docs/ANALYTICS.md) and [privacy](docs/PRIVACY.md).
+**Forge Pro** is an optional auto-renewing subscription (StoreKit 2, weekly and monthly, one-week free trial) for training insights, the programme library and the nutrition coach; everything needed to train and log stays free. Anonymous usage analytics (PostHog, EU) and crash reports (Sentry) are separate opt-ins, off by default, and compiled in but inert in any build without keys. See [subscriptions](docs/SUBSCRIPTIONS.md), [analytics](docs/ANALYTICS.md) and [privacy](docs/PRIVACY.md).
 
 ## Try it in the Simulator without building
 

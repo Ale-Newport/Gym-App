@@ -3088,6 +3088,7 @@
   "store.title": "Forge Pro",
   "store.plan.yearly": "年度",
   "store.plan.monthly": "月度",
+  "store.plan.weekly": "每周",
   "store.pricePer.day": "%@ / 天",
   "store.pricePer.week": "%@ / 周",
   "store.pricePer.month": "%@ / 月",

@@ -39,7 +39,7 @@ struct SubscriptionStoreTests {
         SubscriptionStore(defaults: UserDefaults(suiteName: UUID().uuidString)!)
     }
 
-    @Test("Both plans load from StoreKit in paywall order, yearly first")
+    @Test("Both plans load from StoreKit in paywall order, monthly first")
     func productsLoad() async {
         await storeKitTest {
             _ = try makeSession()
@@ -47,8 +47,8 @@ struct SubscriptionStoreTests {
             await store.loadProducts()
             #expect(store.productsState == .loaded)
             #expect(store.products.map(\.id) == AppConfig.Pro.productIDs)
-            // The yearly plan carries the introductory trial, and a fresh account may take it.
-            #expect(store.introOfferEligibleProductIDs.contains(AppConfig.Pro.yearly))
+            // Both plans carry the one-week free trial, and a fresh account may take it.
+            #expect(store.introOfferEligibleProductIDs == Set(AppConfig.Pro.productIDs))
         }
     }
 
@@ -95,7 +95,7 @@ struct SubscriptionStoreTests {
         await storeKitTest {
             let session = try makeSession()
             let store = makeStore()
-            let transaction = try await session.buyProduct(identifier: AppConfig.Pro.yearly)
+            let transaction = try await session.buyProduct(identifier: AppConfig.Pro.weekly)
             await store.refreshEntitlement()
             #expect(store.isPro)
 
@@ -109,7 +109,7 @@ struct SubscriptionStoreTests {
     func reinstallRecoversEntitlement() async {
         await storeKitTest {
             let session = try makeSession()
-            try await session.buyProduct(identifier: AppConfig.Pro.yearly)
+            try await session.buyProduct(identifier: AppConfig.Pro.weekly)
             // A new store with empty defaults stands in for a reinstall: no cache, only StoreKit.
             let reinstalled = makeStore()
             #expect(!reinstalled.isPro)
